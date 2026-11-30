@@ -1,24 +1,25 @@
 import {
-  Type, ToggleRight, TextCursorInput, PanelsTopLeft, PanelBottom, Menu, BellRing,
+  Type, TextCursorInput, PanelsTopLeft, Menu, BellRing,
   SquareCheck, SlidersHorizontal, ChevronsUpDown, NotebookPen, Tags, Star,
   CircleDashed, Gauge, PackageOpen, Info, Copy, ChevronRight, MoreHorizontal,
-  PenLine, ListOrdered, Bot, ReceiptText, Command, FileUp, Lightbulb, Layers2, Columns2, PanelRight,
+  PenLine, ListOrdered, Bot, ReceiptText, Command, FileUp, Lightbulb, Layers2,
   AppWindow, MessageSquare, MessageCircle, Search, CalendarDays, Table2, Images, Focus,
-  Zap, ArrowDownToLine, Hash, Repeat2, CircleCheck, TriangleAlert, Layers, GalleryHorizontalEnd,
+  Zap, ArrowDownToLine, Hash, Repeat2, CircleCheck, TriangleAlert,
   MoveHorizontal, Loader, BadgeCheck, Settings2, ListChecks, Activity, Rows3, Footprints, Users,
   TrendingUp, AlignHorizontalSpaceAround, ChartPie, Radius, Armchair, Cat,
   RectangleHorizontal, SquareStack, CirclePlus, ListCollapse, CircleQuestionMark,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
+import { SwitchGlyph, DockGlyph, CardFanGlyph, CompareGlyph, DetailGlyph, SlidingTabsGlyph } from './customIcons';
 
 /** One line icon per catalog entry, hand-picked so the glyph says what the component does. */
 export const componentIcons: Record<string, LucideIcon> = {
   'settling-text': Type,
-  switch: ToggleRight,
+  switch: SwitchGlyph,
   buttons: RectangleHorizontal,
   input: TextCursorInput,
   tabs: PanelsTopLeft,
-  dock: PanelBottom,
+  dock: DockGlyph,
   menu: Menu,
   toast: BellRing,
   checkbox: SquareCheck,
@@ -45,8 +46,8 @@ export const componentIcons: Record<string, LucideIcon> = {
   file: FileUp,
   'idea-object': Lightbulb,
   'thought-deck': Layers2,
-  'material-compare': Columns2,
-  'detail-surface': PanelRight,
+  'material-compare': CompareGlyph,
+  'detail-surface': DetailGlyph,
   'material-dialog': AppWindow,
   'confirm-action': CircleQuestionMark,
   'material-popover': MessageSquare,
@@ -62,8 +63,8 @@ export const componentIcons: Record<string, LucideIcon> = {
   'text-swap': Repeat2,
   'success-check': CircleCheck,
   'error-shake': TriangleAlert,
-  'card-fan': Layers,
-  'sliding-tabs': GalleryHorizontalEnd,
+  'card-fan': CardFanGlyph,
+  'sliding-tabs': SlidingTabsGlyph,
   'marquee-row': MoveHorizontal,
   'skeleton-reveal': Loader,
   'agentic-badge': BadgeCheck,
