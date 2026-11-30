@@ -6,7 +6,7 @@ html[data-thinker-theme=dark]{
   --ui-control:rgb(255 255 255 / .145);--ui-well:rgb(255 255 255 / .09);
   --ui-material-top:rgb(255 255 255 / .18);--ui-material-bottom:rgb(255 255 255 / .07);--ui-material-ink:#fff;--ui-material-muted:rgb(235 235 245 / .7);--ui-material-active:rgb(255 255 255 / .2);
   --ui-focus:#0091ff;--ui-error:#ff8b80;
-  --tg-wall:radial-gradient(84rem 58rem at 62% -14%,rgb(255 255 255 / .05),transparent 64%),radial-gradient(60rem 44rem at 4% 110%,rgb(255 255 255 / .028),transparent 58%),#111113;
+  --tg-wall:radial-gradient(76rem 50rem at 52% -16%,rgb(0 145 255 / .17),transparent 64%),radial-gradient(52rem 38rem at 92% 8%,rgb(255 186 140 / .05),transparent 60%),radial-gradient(60rem 44rem at 4% 112%,rgb(255 255 255 / .04),transparent 58%),#111113;
   --tg-fill:rgb(47 46 45 / .62);--tg-fill-strong:rgb(40 40 40 / .8);--tg-fill-hi:rgb(72 72 74 / .55);--tg-clear:rgb(255 255 255 / .07);
   --tg-blur:18px;--tg-sat:1.5;--tg-bf:blur(var(--tg-blur)) saturate(var(--tg-sat)) brightness(1.04);
   --tg-edge:rgb(255 255 255 / .14);--tg-lit:rgb(255 255 255 / .5);--tg-lit-low:rgb(255 255 255 / .22);--tg-glow:rgb(255 255 255 / .05);
