@@ -381,3 +381,11 @@ html[data-thinker-theme=dark] .workspace .demo{background-image:
   .sidebar .sideControls{margin:8px 2px 0;padding-top:10px;border-top:.5px solid var(--tg-sep)}
 }
 @media(min-width:701px) and (max-height:760px){.sidebar .sideNote{display:none}.sidebar .sideIntro h1{font-size:17px}}
+
+/* Phone sheet: search pinned under the brand (also on the collection overview), only the list scrolls. */
+@media(max-width:700px){
+  .sidebar.browseOpen{overflow:hidden;max-height:calc(100dvh - 20px)}
+  .sidebar.browseOpen>*{flex:none}
+  .sidebar.browseOpen .searchLabel,.sidebar.browseOpen .searchLabel.searchMuted{display:block;margin:6px 0 10px}
+  .sidebar.browseOpen nav{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;max-height:none}
+}
