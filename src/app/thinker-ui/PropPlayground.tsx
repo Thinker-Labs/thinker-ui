@@ -71,10 +71,10 @@ export default function PropPlayground() {
             items={tints.map(x => ({ id: x.id, label: x.label, content: '' }))}
           />
           <div className={s.switchRow}>
-            <MaterialSwitch checked={light} onChange={setLight} label="Light theme" />
+            <MaterialSwitch checked={light} onChange={setLight} label="Theme" />
             <span className={s.surfaceText}>
-              <strong>Light theme</strong>
-              <small>{light ? 'Paper and ink' : 'Graphite and ink'}</small>
+              <strong>Theme</strong>
+              <small>{light ? 'Light surface' : 'Dark surface'}</small>
             </span>
           </div>
           <p className={s.panelNote}>Local state. Nothing is sent or saved.</p>

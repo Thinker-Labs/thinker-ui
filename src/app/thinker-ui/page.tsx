@@ -5,7 +5,7 @@ import { catalog } from './components/catalog';
 import SiteHeader from './SiteHeader';
 import LivingSections from './LivingSections';
 import PropPlayground from './PropPlayground';
-import AvatarCrowd from './AvatarCrowd';
+import SourceBreadth from './SourceBreadth';
 import HeroProof from './HeroProof';
 import styles from './page.module.css';
 
@@ -44,22 +44,20 @@ export default function ThinkerUIPage() {
         <HeroProof />
       </section>
 
-      <AvatarCrowd />
       <PropPlayground />
+      <SourceBreadth />
       <LivingSections />
 
       <footer className={styles.footer}>
         <Link className={styles.brand} href="https://www.thinkerlab.tech">
           <BrandMark className={styles.smallBrand} />
-          Thinker
+          Thinker UI
         </Link>
-        <nav className={styles.footerLinks} aria-label="Footer">
-          <Link href="/thinker-ui/components">Components</Link>
-          <a href="https://github.com/Thinker-Labs/thinker-ui">GitHub</a>
-          <a href="https://github.com/Thinker-Labs/thinker-ui/blob/main/LICENSE">License</a>
-        </nav>
-        <p>Thinker UI · Open source under MIT</p>
-        <a href="#overview">Back to top ↑</a>
+        <p className={styles.footerLine}>
+          {catalog.length} components · MIT ·{' '}
+          <a href="https://github.com/Thinker-Labs/thinker-ui">source on GitHub</a>
+        </p>
+        <a className={styles.footerTop} href="#overview">Back to top ↑</a>
       </footer>
     </main>
   );
