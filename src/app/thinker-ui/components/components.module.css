@@ -132,3 +132,24 @@
 
 /* Phone width: the header keeps only the two controls; navigation lives in the browse panel. */
 @media(max-width:430px){.header nav a{display:none}.header nav{gap:8px}}
+
+/* Collapse the panel to a rail of names; the workspace takes the room back. */
+.railToggle{position:absolute;top:14px;right:12px;width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:var(--tg-hover);color:var(--ui-muted);font-size:12px;line-height:1;box-shadow:inset 0 0 0 .5px var(--tg-edge)}
+.railToggle:hover{color:var(--ui-text)}
+.railToggle:focus-visible{outline:2px solid var(--ui-focus);outline-offset:2px}
+.sidebar{position:relative}
+.sidebar.rail{width:86px;padding-left:8px;padding-right:8px}
+.sidebar.rail .sideIntro h1{font-size:0}
+.sidebar.rail .sideIntro h1 span{display:none}
+.sidebar.rail .galleryLink{font-size:9px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px}
+.sidebar.rail .searchLabel{display:none}
+.sidebar.rail .packHead strong{font-size:0}
+.sidebar.rail .packHead strong::first-letter{font-size:12px}
+.sidebar.rail .packHead em{display:none}
+.sidebar.rail .packItems a{font-size:0;height:8px;min-height:8px;margin:5px 8px;border-radius:999px;background:var(--tg-hover)}
+.sidebar.rail .packItems a[aria-current=page]{background:var(--tg-accent)}
+.sidebar.rail .sideNote{display:none}
+@media(max-width:700px){.sidebar.rail{display:none}.railToggle{display:none}}
+.sidebar.rail .galleryLink{display:none}
+.sidebar.rail .railToggle{position:static;margin:0 auto 10px}
+.library:has(.sidebar.rail){grid-template-columns:86px minmax(0,1fr);gap:34px}
