@@ -247,3 +247,33 @@
 /* No rules between sections; space does the separating. */
 .sideBrand{border-bottom:0;padding-bottom:10px;margin-bottom:2px}
 .detailsFold{border-top:0;padding-top:0;margin-top:22px}
+/* Rail: brand mark stays, controls stay reachable, groups read as gaps not rules. */
+.sidebar.rail .sideBrand{display:flex;justify-content:center;padding:0 0 6px;margin-bottom:0}
+.sidebar.rail .libraryBrand{font-size:0;gap:0;justify-content:center}
+.sidebar.rail .libraryBrand svg{width:22px;height:22px}
+.sidebar.rail .sideControls{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin:8px 0 0;width:100%}
+.sidebar.rail .sideControls button{width:100%;justify-content:center;font-size:9.5px !important;padding:5px 4px !important;min-height:26px !important}
+.sidebar.rail .packHead{display:none}
+.sidebar.rail .pack{padding:8px 0;margin:0}
+.sidebar.rail .packItems{display:flex;flex-direction:column;align-items:center}
+.sidebar.rail .packItems a{width:44px;height:34px;min-height:34px;border-radius:11px}
+.sidebar.rail .railToggle{margin:0 auto 8px}
+/* Rail keeps its groups reachable: a letter per group, icons at readable contrast. */
+.sidebar.rail .packHead{display:flex;justify-content:center;padding:7px 0;min-height:0;gap:0}
+.sidebar.rail .packHead span{display:block}
+.sidebar.rail .packHead strong{font-size:9px;letter-spacing:.14em;color:var(--ui-muted);font-weight:600}
+.sidebar.rail .packHead small,.sidebar.rail .packHead em,.sidebar.rail .packHead i{display:none}
+.sidebar.rail .itemIcon{color:var(--ui-text);opacity:.72}
+.sidebar.rail .packItems a:hover .itemIcon,.sidebar.rail .packItems a[aria-current=page] .itemIcon{opacity:1}
+/* Rail: one compact group mark per pack instead of a hidden heading. */
+.packInitial{display:none}
+.sidebar.rail .packHead .packLabel{display:none}
+.sidebar.rail .packHead .packInitial{display:block;font-size:9.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ui-muted)}
+.sidebar.rail .packHead{padding:8px 0 4px}
+.sidebar.rail .packHead[aria-expanded=true] .packInitial{color:var(--ui-text)}
+/* Rail: every component reachable in one scroll, groups separated by space alone. */
+.sidebar.rail .packHead{display:none}
+.sidebar.rail .pack{padding:0;margin:0}
+.sidebar.rail .pack+.pack{margin-top:10px}
+.sidebar.rail .packItems{gap:2px}
+.sidebar.rail .packItems a{width:44px;height:34px;min-height:34px;border-radius:11px}
