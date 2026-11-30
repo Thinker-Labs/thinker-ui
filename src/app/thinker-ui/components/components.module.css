@@ -357,3 +357,6 @@
 }
 
 .title .altName{font-size:12px;color:var(--ui-muted);margin:8px 0 0;opacity:.7;letter-spacing:0}
+.previewBlock{margin:0 0 26px}
+.sourceBlock{margin:26px 0 10px}
+.sourceBlock .code{margin-top:14px}
