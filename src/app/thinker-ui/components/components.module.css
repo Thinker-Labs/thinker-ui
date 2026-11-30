@@ -129,3 +129,6 @@
 .sideIntro h1{font-size:19px}
 .sideNote{font-size:11px;line-height:1.6;margin:14px 4px 0;padding-top:12px;border-top:.5px solid var(--tg-sep)}
 @media(max-width:700px){.sidebar{border-radius:22px;padding:16px 12px}.sidebar nav{mask-image:none;-webkit-mask-image:none;max-height:320px}}
+
+/* Phone width: the header keeps only the two controls; navigation lives in the browse panel. */
+@media(max-width:430px){.header nav a{display:none}.header nav{gap:8px}}

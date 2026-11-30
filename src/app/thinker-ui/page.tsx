@@ -7,7 +7,6 @@ import LivingSections from './LivingSections';
 import GlassLab from './GlassLab';
 import AvatarCrowd from './AvatarCrowd';
 import HeroProof from './HeroProof';
-import GlassLens from './glass/GlassLens';
 import styles from './page.module.css';
 
 export const metadata: Metadata = {
@@ -30,7 +29,6 @@ export default function ThinkerUIPage() {
             <br />
             <span>with depth.</span>
           </h1>
-          <GlassLens size={230} start={{ x: 0.62, y: 0.3 }} />
         </div>
         <p className={styles.intro}>
           {catalog.length} components that bend, frost and light what is behind them. Copyable React and CSS. Open source under MIT.
