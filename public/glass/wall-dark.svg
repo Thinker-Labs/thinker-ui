@@ -17,5 +17,5 @@
 <path d="M-100 980 C 300 820, 700 1100, 1100 940 S 1700 760, 2040 880 L2040 1300 L-100 1300Z" fill="url(#d)" opacity=".75"/>
 <path d="M600 -40 C 800 200, 1100 120, 1300 -40Z" fill="#7ee8ff" opacity=".35"/>
 </g>
-<g fill="none" stroke="#fff" stroke-linecap="round" opacity=".28"><path d="M-60 470 C 300 230, 640 610, 980 430 S 1560 90, 1980 290" stroke-width="2"/><path d="M-60 810 C 250 570, 520 1030, 900 750 S 1500 310, 1990 570" stroke-width="1.5"/><path d="M230 1240 C 400 940, 780 920, 1060 800 S 1560 680, 1810 400" stroke-width="1.5"/></g>
+<g fill="none" stroke="#fff" stroke-linecap="round" opacity=".16"><path d="M-60 470 C 300 230, 640 610, 980 430 S 1560 90, 1980 290" stroke-width="2"/><path d="M-60 810 C 250 570, 520 1030, 900 750 S 1500 310, 1990 570" stroke-width="1.5"/><path d="M230 1240 C 400 940, 780 920, 1060 800 S 1560 680, 1810 400" stroke-width="1.5"/></g>
 </svg>

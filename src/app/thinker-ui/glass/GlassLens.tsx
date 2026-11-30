@@ -9,8 +9,8 @@ import s from './lens.module.css';
  */
 export default function GlassLens({
   size = 210,
-  bend = 1.5,
-  dispersion = 0.8,
+  bend = 1,
+  dispersion = 0.45,
   label = 'Glass lens. Drag to move it.',
   start = { x: 0.5, y: 0.5 },
   drift = true,
@@ -96,9 +96,9 @@ export default function GlassLens({
       className={s.lens}
       data-lens
       data-lens-bend={bend}
-      data-lens-bevel={Math.round(size * 0.46)}
+      data-lens-bevel={Math.round(size * 0.34)}
       data-lens-dispersion={dispersion}
-      data-lens-scale={Math.round(size * 0.22)}
+      data-lens-scale={Math.round(size * 0.13)}
       data-pressed={pressed || undefined}
       aria-label={label}
       style={{ '--lens-size': `${size}px` } as CSSProperties}

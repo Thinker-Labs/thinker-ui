@@ -6,7 +6,7 @@ html[data-thinker-theme=dark]{
   --ui-material-top:rgb(255 255 255 / .2);--ui-material-bottom:rgb(255 255 255 / .08);--ui-material-ink:#fff;--ui-material-muted:rgb(226 232 244 / .7);--ui-material-active:rgb(255 255 255 / .24);
   --ui-focus:#7ce9f2;--ui-error:#ff8b80;
   --tg-wall:url('/glass/wall-dark.svg');
-  --tg-fill:rgb(34 40 54 / .5);--tg-fill-strong:rgb(28 33 46 / .74);--tg-fill-hi:rgb(70 78 98 / .55);--tg-clear:rgb(255 255 255 / .07);
+  --tg-fill:rgb(30 36 50 / .5);--tg-fill-strong:rgb(28 33 46 / .74);--tg-fill-hi:rgb(70 78 98 / .55);--tg-clear:rgb(255 255 255 / .07);
   --tg-blur:18px;--tg-sat:1.7;--tg-bf:blur(var(--tg-blur)) saturate(var(--tg-sat)) brightness(1.06);
   --tg-edge:rgb(255 255 255 / .16);--tg-lit:rgb(255 255 255 / .55);--tg-lit-low:rgb(255 255 255 / .26);--tg-glow:rgb(255 255 255 / .05);
   --tg-drop:rgb(0 0 0 / .22);--tg-drop-far:rgb(0 0 0 / .42);
@@ -45,8 +45,8 @@ main.thinker-ui-surface{background:transparent!important;color:var(--ui-text);--
 
 /* Wallpaper: glass needs something behind it to bend. */
 .tg-wall{position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--tg-wall) center/cover no-repeat;transform:translateZ(0)}
-.tg-wall::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 0,transparent 40%,rgb(0 0 0 / .28))}
-html[data-thinker-theme=light] .tg-wall::after{background:radial-gradient(120% 90% at 50% 0,transparent 55%,rgb(255 255 255 / .35))}
+.tg-wall::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(4 7 13 / .42),rgb(4 7 13 / .42)),radial-gradient(120% 90% at 50% 0,transparent 40%,rgb(0 0 0 / .3))}
+html[data-thinker-theme=light] .tg-wall::after{background:linear-gradient(rgb(255 255 255 / .12),rgb(255 255 255 / .12)),radial-gradient(120% 90% at 50% 0,transparent 55%,rgb(255 255 255 / .35))}
 
 /* Plain glass for any element. */
 .tg-glass{position:relative;background:var(--tg-fill);-webkit-backdrop-filter:var(--tg-bf);backdrop-filter:var(--tg-bf);box-shadow:var(--tg-rim-shadow)}

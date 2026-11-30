@@ -27,7 +27,7 @@ export default function GlassLab() {
     <section className={s.section} aria-labelledby="lab-title">
       <div className={s.copy}>
         <h2 id="lab-title">
-          Tune the glass.
+          Tune the surface.
           <br />
           <span>Watch it bend.</span>
         </h2>
@@ -42,7 +42,7 @@ export default function GlassLab() {
           </p>
           <div className={s.lensFrame}>
             {/* key remounts the lens so the new bend, dispersion and bevel redraw its map */}
-            <GlassLens key={`${on}-${bend}-${split}`} size={220} bend={on ? bend / 40 : 0} dispersion={split / 50} start={{ x: 0.5, y: 0.45 }} label="Lens in the glass lab. Drag to move it." />
+            <GlassLens key={`${on}-${bend}-${split}`} size={220} bend={on ? bend / 40 : 0} dispersion={split / 50} start={{ x: 0.5, y: 0.45 }} label="Lens in the lab. Drag to move it." />
           </div>
           <div className={s.tintLayer} aria-hidden="true" />
         </div>

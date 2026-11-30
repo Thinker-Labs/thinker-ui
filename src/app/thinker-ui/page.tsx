@@ -11,10 +11,10 @@ import GlassLens from './glass/GlassLens';
 import styles from './page.module.css';
 
 export const metadata: Metadata = {
-  title: 'Thinker UI | Liquid glass React components',
-  description: 'Liquid glass React components. Live previews, connected interactions and copyable CSS Modules.',
+  title: 'Thinker UI | React components with depth',
+  description: 'React components with real depth and motion. Live previews, connected interactions and copyable CSS Modules.',
   robots: { index: false, follow: false },
-  openGraph: { title: 'Thinker UI', description: 'Interactive React components in liquid glass, with copyable source.', url: 'https://www.thinkerlab.tech/thinker-ui' },
+  openGraph: { title: 'Thinker UI', description: 'Interactive React components with real depth and motion, with copyable source.', url: 'https://www.thinkerlab.tech/thinker-ui' },
 };
 
 export default function ThinkerUIPage() {
@@ -26,9 +26,9 @@ export default function ThinkerUIPage() {
       <section id="overview" className={styles.hero} aria-labelledby="ui-title">
         <div className={styles.heroStage}>
           <h1 id="ui-title">
-            Liquid glass
+            Interface
             <br />
-            <span>for React.</span>
+            <span>with depth.</span>
           </h1>
           <GlassLens size={230} start={{ x: 0.62, y: 0.3 }} />
         </div>
@@ -40,7 +40,7 @@ export default function ThinkerUIPage() {
             Explore the collection <span aria-hidden="true">↗</span>
           </Link>
           <a className={styles.secondary} href="#lab-title" data-glass>
-            Try the glass lab <span aria-hidden="true">↓</span>
+            Try the material lab <span aria-hidden="true">↓</span>
           </a>
         </div>
         <HeroProof />

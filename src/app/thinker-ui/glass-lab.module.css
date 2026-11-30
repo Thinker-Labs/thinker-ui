@@ -11,7 +11,7 @@ html[data-thinker-theme=light] .view::before{background:rgb(255 255 255 / .1)}
 html[data-thinker-theme=light] .words{color:#0f1621;text-shadow:none}
 .lensFrame{position:absolute;inset:0}
 .lensFrame>button{--tg-lens-blur:calc(var(--lab-blur) * .25);background:var(--lab-tint)}
-.panel{display:flex;flex-direction:column;gap:20px;padding:26px;border-radius:44px;background:var(--tg-fill);-webkit-backdrop-filter:var(--tg-bf);backdrop-filter:var(--tg-bf);box-shadow:var(--tg-rim-shadow)}
+.panel{display:flex;flex-direction:column;justify-content:center;gap:20px;padding:26px;border-radius:44px;background:var(--tg-fill);-webkit-backdrop-filter:var(--tg-bf);backdrop-filter:var(--tg-bf);box-shadow:var(--tg-rim-shadow)}
 .panel>*{width:100%!important;max-width:100%}
 .row{display:flex;align-items:center;gap:16px}
 .row>span:first-child,.row>div:first-child{flex:none}
