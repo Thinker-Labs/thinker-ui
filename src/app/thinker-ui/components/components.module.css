@@ -332,9 +332,11 @@
 .galleryCard>div{padding:24px 8px}
 .curatedHead{font-size:27px;line-height:1.12;letter-spacing:-.9px;font-weight:650;color:var(--ui-text);padding:0 10px}
 /* No card surface at all: the component is the card. */
-.galleryCard{background:var(--ui-panel) !important;border-radius:24px}
+.galleryCard{background:var(--tg-fill) !important;border:1px solid var(--tg-edge) !important;border-radius:24px}
 .galleryCard:hover{background:var(--tg-hover) !important;border-radius:24px}
 /* The plate was the preview stage itself: drop its fill and rim so the component is the only surface. */
 .galleryCard{box-shadow:none !important}
 .galleryCard,.galleryCard .demo,.galleryCard .fitBox,.galleryCard .fitInner{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
 .galleryCard .demo{background:transparent !important;box-shadow:none !important;padding:0 !important;min-height:0 !important}
+.galleryCard .demo{max-width:100%;min-width:0}
+.galleryCard .demo>*{max-width:100%}
