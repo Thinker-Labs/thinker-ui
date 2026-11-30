@@ -322,3 +322,7 @@
 .galleryCard>div{height:280px;min-height:280px;max-height:280px;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .galleryCard>div>*{max-width:100%}
 .galleryCard>div{align-items:flex-start;padding-top:26px}
+/* Preview fits its card: scaled to the box, centred both axes, never sliced. */
+.fitBox{position:relative;width:100%;height:100%;display:grid;place-items:center;overflow:hidden}
+.fitInner{width:100%;transform-origin:center center;display:flex;align-items:center;justify-content:center}
+.galleryCard>div{align-items:center;padding-top:24px}
