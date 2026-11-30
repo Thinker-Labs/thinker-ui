@@ -355,3 +355,5 @@
  .sidebar.browseOpen{background:var(--ui-bg)}
  .sheetClose{display:flex;align-items:center;justify-content:center;align-self:flex-end;min-height:44px;padding:0 18px;margin:-4px -2px 8px;border:1px solid var(--tg-edge);border-radius:999px;background:var(--tg-hover);color:var(--ui-text);font-size:12px;font-weight:600}
 }
+
+.title .altName{font-size:12px;color:var(--ui-muted);margin:8px 0 0;opacity:.7;letter-spacing:0}
