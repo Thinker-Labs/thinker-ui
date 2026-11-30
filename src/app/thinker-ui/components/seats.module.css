@@ -10,7 +10,7 @@
   border-radius: 24px;
   background: #0b0b0d;
   color: #f4f4f5;
-  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   border: 1px solid #1d1d22;
 }
 .head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }

@@ -5,7 +5,7 @@
   width: 100%;
   max-width: 340px;
   color: var(--ui-text, #f3efe3);
-  font-family: var(--font-inter), system-ui;
+  font-family: var(--font-geist), system-ui;
 }
 .deck button,
 .compare input,
@@ -512,8 +512,8 @@
   font: 11px system-ui;
 }
 .card.card {
-  font-family: var(--font-inter), system-ui;
+  font-family: var(--font-geist), system-ui;
 }
 .capsule.capsule > button {
-  font-family: var(--font-inter), system-ui;
+  font-family: var(--font-geist), system-ui;
 }

@@ -19,6 +19,7 @@ export function MaterialButton({
     <button
       type="button"
       className={`${styles.button} ${variant === "graphite" ? styles.graphite : ""}`}
+      data-glass
       onClick={onClick}
       disabled={disabled || busy}
       aria-busy={busy}
@@ -161,7 +162,7 @@ export function MaterialToast({
   onDismiss: () => void;
 }) {
   return (
-    <div className={styles.toast}>
+    <div className={styles.toast} data-lens data-lens-bevel="18" data-lens-scale="20">
       <div role="status" className={styles.toastText}>
         <span className={styles.check} aria-hidden="true">
           ✓

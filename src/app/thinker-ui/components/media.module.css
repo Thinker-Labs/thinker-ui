@@ -1,7 +1,7 @@
 .gallery,
 .focusImage {
   font:
-    13px/1.7 var(--font-inter),
+    13px/1.7 var(--font-geist),
     system-ui;
   color: var(--ui-text, #f5f0e2);
   width: 640px;
@@ -52,7 +52,7 @@
 }
 .sceneMeta h3 {
   font:
-    430 24px/1.2 var(--font-inter),
+    430 24px/1.2 var(--font-geist),
     system-ui;
   letter-spacing: -0.9px;
   margin: 0 0 9px;
@@ -194,7 +194,7 @@
 }
 .viewerTop h3 {
   font:
-    430 20px var(--font-inter),
+    430 20px var(--font-geist),
     system-ui;
   margin: 0;
   letter-spacing: -0.5px;

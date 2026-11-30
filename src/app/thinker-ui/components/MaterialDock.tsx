@@ -19,6 +19,9 @@ export function MaterialDock({
     <div className={styles.wrap}>
       <div
         className={styles.dock}
+        data-lens
+        data-lens-bevel="18"
+        data-lens-scale="22"
         role="group"
         aria-label={label}
         aria-describedby={labelId}

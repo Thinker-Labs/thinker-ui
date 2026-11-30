@@ -15,7 +15,7 @@
   --ag-well: #f5f6f8;
   --ag-accent: #2563eb;
   --ag-on: #16a34a;
-  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   color: var(--ag-text);
 }
 :global(html[data-thinker-theme="dark"]) .reveal,
@@ -193,9 +193,11 @@
 .marquee {
   overflow: hidden;
   width: 100%;
-  max-width: 560px;
+  max-width: min(560px, 100%);
   border-block: 1px solid var(--ag-line);
   padding-block: 12px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
 }
 .marqueeTrack {
   display: flex;

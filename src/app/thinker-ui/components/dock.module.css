@@ -2,120 +2,117 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 30px;
+  gap: 26px;
   max-width: 100%;
 }
 .dock {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px;
-  padding: 13px;
-  border-radius: 52px;
-  background:
-    radial-gradient(ellipse at 32% 0, #c5c3bc38, transparent 69%),
-    linear-gradient(150deg, #646462, #353534 60%, #242423);
-  box-shadow:
-    inset 2px 3px 3px #e8e6dd80,
-    inset -1px -2px 3px #ceccc366,
-    0 5px 0 #363635,
-    0 9px 0 #111,
-    0 24px 12px -6px #000b;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 999px;
+  background: var(--tg-fill);
+  -webkit-backdrop-filter: var(--tg-bf);
+  backdrop-filter: var(--tg-bf);
+  box-shadow: var(--tg-rim-shadow);
 }
 .item {
   font: inherit;
   position: relative;
   display: grid;
   place-items: center;
-  width: 58px;
-  height: 58px;
+  width: 54px;
+  height: 54px;
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: #c2c1b9;
+  color: var(--ui-muted);
   cursor: pointer;
   touch-action: manipulation;
   transition:
-    transform 0.45s cubic-bezier(0.2, 1.7, 0.3, 1),
-    background 0.3s,
-    box-shadow 0.3s;
+    transform 0.5s var(--tg-spring),
+    background-color 0.3s,
+    box-shadow 0.3s,
+    color 0.3s;
 }
 .item[aria-pressed="true"] {
-  color: #fffdf4;
-  background: radial-gradient(circle at 40% 10%, #d4d1c97d, #72726b 73%);
+  color: var(--ui-text);
+  background: var(--tg-thumb);
   box-shadow:
-    inset 1px 2px 2px #fff7,
-    inset 0 -3px 4px #3d3d39,
-    0 5px 8px #0004;
+    inset 0 0 0 0.5px var(--tg-edge),
+    inset 0 1.5px 0 -0.5px var(--tg-lit),
+    0 1px 2px var(--tg-drop),
+    0 6px 14px -4px var(--tg-drop-far);
 }
 .item:hover {
-  transform: translateY(-7px);
-  background-color: #ffffff0e;
+  transform: translateY(-6px) scale(1.08);
+  color: var(--ui-text);
 }
 .item:active {
-  transform: translateY(-2px) scale(0.94);
+  transform: scale(0.9);
+  transition-duration: 0.1s;
 }
 .item:focus-visible {
-  outline: 2px solid #e8d9b5;
-  outline-offset: 5px;
+  outline: 2px solid var(--ui-focus);
+  outline-offset: 3px;
 }
 .icon {
   display: grid;
   place-items: center;
-  width: 25px;
-  height: 25px;
+  width: 24px;
+  height: 24px;
   pointer-events: none;
 }
 .icon svg {
   width: 100%;
   height: 100%;
-  stroke-width: 1.6;
+  stroke-width: 1.7;
 }
 .tooltip {
   position: absolute;
-  bottom: calc(100% + 22px);
+  bottom: calc(100% + 18px);
   left: 50%;
-  transform: translate(-50%, 5px);
+  transform: translate(-50%, 6px) scale(0.92);
   opacity: 0;
   pointer-events: none;
   white-space: nowrap;
-  font:
-    11px/1.3 system-ui,
-    sans-serif;
-  color: #eee8da;
-  background: #41413c;
-  padding: 7px 12px;
-  border-radius: 20px;
-  box-shadow: 0 6px 20px #0005;
+  font: 550 11.5px/1.3 var(--font-geist), system-ui, sans-serif;
+  color: var(--ui-text);
+  background: var(--tg-fill-strong);
+  -webkit-backdrop-filter: var(--tg-bf);
+  backdrop-filter: var(--tg-bf);
+  padding: 8px 13px;
+  border-radius: 999px;
+  box-shadow: var(--tg-rim-shadow-sm);
   transition:
     opacity 0.2s,
-    transform 0.2s;
+    transform 0.35s var(--tg-spring);
 }
 .item:hover .tooltip,
 .item:focus-visible .tooltip {
   opacity: 1;
-  transform: translate(-50%, 0);
+  transform: translate(-50%, 0) scale(1);
 }
 .label {
-  font:
-    13px/1.5 system-ui,
-    sans-serif;
-  color: #aaa69e;
+  font: 13px/1.5 var(--font-geist), system-ui, sans-serif;
+  color: var(--ui-muted);
   margin: 0;
   text-align: center;
 }
 @media (max-width: 400px) {
   .dock {
-    gap: 4px;
-    padding: 10px;
+    gap: 2px;
+    padding: 6px;
   }
   .item {
-    width: 47px;
-    height: 47px;
+    width: 46px;
+    height: 46px;
   }
   .icon {
-    width: 22px;
-    height: 22px;
+    width: 21px;
+    height: 21px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -127,27 +124,4 @@
   .item:active {
     transform: none;
   }
-}
-.dock {
-  background:
-    radial-gradient(ellipse at 32% 0, #ffffff28, transparent 69%),
-    linear-gradient(
-      150deg,
-      var(--ui-material-top, #646462),
-      var(--ui-material-bottom, #242423)
-    );
-}
-.item {
-  color: var(--ui-material-muted, #c2c1b9);
-}
-.item[aria-pressed="true"] {
-  color: var(--ui-material-ink, #fffdf4);
-  background: linear-gradient(
-    140deg,
-    var(--ui-material-active, #d4d1c97d),
-    #77776e55
-  );
-}
-.label {
-  color: var(--ui-muted, #aaa69e);
 }
