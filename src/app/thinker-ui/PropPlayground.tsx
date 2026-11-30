@@ -25,12 +25,15 @@ export default function PropPlayground() {
     borderRadius: `${radius}px`,
     backdropFilter: `blur(${blur}px)`,
     WebkitBackdropFilter: `blur(${blur}px)`,
-    background: t.css,
+    ['--tint' as string]: t.css,
   } as CSSProperties;
+  const fill = tint === 'clear'
+    ? 'var(--tg-fill)'
+    : `linear-gradient(${t.css}, ${t.css}), var(--tg-fill)`;
   const code = `.surface {
   border-radius: ${radius}px;
   backdrop-filter: blur(${blur}px);
-  background: ${t.css};
+  background: ${fill};
   border: 1px solid var(--tg-edge);
 }`;
   return (
@@ -45,11 +48,9 @@ export default function PropPlayground() {
       </div>
       <div className={s.grid}>
         <div className={s.stage}>
-          <p className={s.backdropWords} aria-hidden="true">
-            Thinker
-            <br />
-            UI
-          </p>
+          <span className={s.blobA} aria-hidden="true" />
+          <span className={s.blobB} aria-hidden="true" />
+          <span className={s.gridLines} aria-hidden="true" />
           <div className={s.surface} style={style}>
             <div className={s.surfaceRow}>
               <MaterialSwitch checked={on} onChange={setOn} label="Surface on" />
@@ -69,15 +70,13 @@ export default function PropPlayground() {
             onChange={v => setTint(v as typeof tint)}
             items={tints.map(x => ({ id: x.id, label: x.label, content: '' }))}
           />
-          <MaterialTabs
-            label="Theme"
-            value={light ? 'light' : 'dark'}
-            onChange={v => setLight(v === 'light')}
-            items={[
-              { id: 'dark', label: 'Dark', content: '' },
-              { id: 'light', label: 'Light', content: '' },
-            ]}
-          />
+          <div className={s.switchRow}>
+            <MaterialSwitch checked={light} onChange={setLight} label="Light theme" />
+            <span className={s.surfaceText}>
+              <strong>Light theme</strong>
+              <small>{light ? 'Paper and ink' : 'Graphite and ink'}</small>
+            </span>
+          </div>
           <p className={s.panelNote}>Local state. Nothing is sent or saved.</p>
         </div>
       </div>

@@ -55,3 +55,5 @@
 .nav .primaryLink,.nav .primaryLink[aria-current="page"]{color:var(--tg-accent-ink);background:linear-gradient(180deg,color-mix(in srgb,var(--tg-accent) 90%,#fff),var(--tg-accent) 55%,color-mix(in srgb,var(--tg-accent) 80%,var(--tg-accent-2)));box-shadow:inset 0 0 0 .5px rgb(255 255 255 / .35),inset 0 1.5px 0 -.5px rgb(255 255 255 / .75),inset 0 -2px 3px -1px rgb(0 0 0 / .18),0 1px 2px var(--tg-drop),0 10px 24px -12px var(--tg-accent-glow)}
 .nav .primaryLink:hover{filter:brightness(1.06)}
 @media(max-width:760px){.nav a{padding:0 11px}}
+/* glass must not show the page through: the nav keeps a near-solid ground so text behind it is unreadable */
+.header{background:color-mix(in srgb,var(--ui-bg) 88%,transparent)}

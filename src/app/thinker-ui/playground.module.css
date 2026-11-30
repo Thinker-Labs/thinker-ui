@@ -7,9 +7,15 @@
 .stage{position:relative;display:grid;place-items:center;min-height:420px;border-radius:44px;overflow:hidden;isolation:isolate;box-shadow:var(--tg-rim-shadow);background:var(--tg-wall) 30% 40%/cover}
 .stage::before{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0 / .22),rgb(0 0 0 / .22));z-index:-1}
 html[data-thinker-theme=light] .stage::before{background:rgb(255 255 255 / .12)}
-.backdropWords{position:absolute;inset:0;margin:0;display:grid;place-content:center;text-align:center;font-family:var(--font-thinker-headline),sans-serif;font-weight:600;font-size:clamp(72px,10vw,140px);line-height:.92;letter-spacing:-.06em;color:#fff;pointer-events:none;text-shadow:0 4px 50px rgb(0 0 0 / .25)}
-html[data-thinker-theme=light] .backdropWords{color:var(--ui-text);text-shadow:none}
-.surface{position:relative;z-index:1;border:1px solid var(--tg-edge);padding:20px 22px;min-width:260px;transition:border-radius .25s ease,background .3s ease}
+.blobA,.blobB{position:absolute;width:72%;aspect-ratio:1;border-radius:50%;opacity:.85;pointer-events:none}
+.blobA{left:-6%;top:-8%;background:radial-gradient(circle at 45% 45%,rgb(0 136 255 / .5),rgb(0 136 255 / .12) 46%,transparent 72%)}
+.blobB{right:-8%;bottom:-14%;background:radial-gradient(circle at 55% 50%,rgb(232 181 120 / .52),rgb(232 181 120 / .12) 48%,transparent 74%)}
+html[data-thinker-theme=light] .blobA{background:radial-gradient(circle at 45% 45%,rgb(0 136 255 / .34),rgb(0 136 255 / .08) 46%,transparent 72%)}
+html[data-thinker-theme=light] .blobB{background:radial-gradient(circle at 55% 50%,rgb(226 166 96 / .3),rgb(226 166 96 / .07) 48%,transparent 74%)}
+.gridLines{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgb(255 255 255 / .16) 1px,transparent 1px),linear-gradient(90deg,rgb(255 255 255 / .16) 1px,transparent 1px);background-size:46px 46px;mask-image:radial-gradient(circle at 50% 50%,#000 20%,transparent 78%)}
+html[data-thinker-theme=light] .gridLines{background-image:linear-gradient(rgb(0 0 0 / .12) 1px,transparent 1px),linear-gradient(90deg,rgb(0 0 0 / .12) 1px,transparent 1px)}
+.switchRow{display:flex;align-items:center;gap:14px}
+.surface{position:relative;z-index:1;border:1px solid var(--tg-edge);padding:20px 22px;min-width:260px;background:linear-gradient(var(--tint,transparent),var(--tint,transparent)),var(--tg-fill);box-shadow:var(--tg-rim-shadow),0 18px 44px rgb(0 0 0 / .16);transition:border-radius .25s ease,background .3s ease}
 .surfaceRow{display:flex;align-items:center;gap:14px}
 .surfaceText{display:flex;flex-direction:column;gap:2px;font-size:14px}
 .surfaceText small{color:var(--ui-muted);font-size:12px}
