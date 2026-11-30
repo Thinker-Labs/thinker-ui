@@ -318,3 +318,7 @@
 .galleryCard>a{padding:14px 18px 16px}
 /* One search while browsing the collection: the page's own. */
 .searchMuted{display:none}
+/* Every card is the same height; a large component is contained, never allowed to stretch the row. */
+.galleryCard>div{height:280px;min-height:280px;max-height:280px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.galleryCard>div>*{max-width:100%}
+.galleryCard>div{align-items:flex-start;padding-top:26px}
