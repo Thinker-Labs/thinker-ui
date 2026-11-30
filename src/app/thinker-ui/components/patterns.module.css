@@ -71,7 +71,12 @@
   cursor: pointer;
 }
 .composer button:disabled {
-  opacity: 0.4;
+  opacity: 1;
+  color: #26231e;
+  background: linear-gradient(145deg, #e9e3d5, #c2b8a1);
+  box-shadow:
+    0 2px 0 rgb(0 0 0 / 0.16),
+    0 6px 10px #0002;
   cursor: not-allowed;
 }
 .plan {
