@@ -360,3 +360,16 @@
 .previewBlock{margin:0 0 26px}
 .sourceBlock{margin:26px 0 10px}
 .sourceBlock .code{margin-top:14px}
+/* The preview stage gets the playground's designed ground so a component sits on something. */
+.workspace .demo{background-image:
+  radial-gradient(circle at 22% 18%,rgb(0 136 255 / .16),transparent 46%),
+  radial-gradient(circle at 82% 84%,rgb(232 181 120 / .16),transparent 48%),
+  linear-gradient(rgb(0 0 0 / .045) 1px,transparent 1px),
+  linear-gradient(90deg,rgb(0 0 0 / .045) 1px,transparent 1px);
+  background-size:auto,auto,44px 44px,44px 44px;background-position:0 0,0 0,0 0,0 0}
+html[data-thinker-theme=dark] .workspace .demo{background-image:
+  radial-gradient(circle at 22% 18%,rgb(0 145 255 / .22),transparent 46%),
+  radial-gradient(circle at 82% 84%,rgb(232 181 120 / .16),transparent 48%),
+  linear-gradient(rgb(255 255 255 / .05) 1px,transparent 1px),
+  linear-gradient(90deg,rgb(255 255 255 / .05) 1px,transparent 1px)}
+.workspace .usage{background:var(--tg-fill);box-shadow:var(--tg-rim-shadow);border-radius:22px;padding:18px 20px}
