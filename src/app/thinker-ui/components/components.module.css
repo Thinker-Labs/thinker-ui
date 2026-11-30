@@ -334,3 +334,7 @@
 /* No card surface at all: the component is the card. */
 .galleryCard{background:transparent !important}
 .galleryCard:hover{background:var(--tg-hover) !important;border-radius:24px}
+/* The plate was the preview stage itself: drop its fill and rim so the component is the only surface. */
+.galleryCard{box-shadow:none !important}
+.galleryCard,.galleryCard .demo,.galleryCard .fitBox,.galleryCard .fitInner{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+.galleryCard .demo{background:transparent !important;box-shadow:none !important;padding:0 !important;min-height:0 !important}
