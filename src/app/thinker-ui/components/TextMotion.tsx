@@ -1,5 +1,6 @@
 "use client";
 import { type CSSProperties, type ElementType, useState } from "react";
+import { GlassSelect } from "./GlassSelect";
 import s from "./text-motion.module.css";
 /** A single short entrance, never a loop. The full text remains in the accessibility tree. */
 export function SettlingText({
@@ -51,17 +52,15 @@ export function TextMotionDemo() {
       <div className={s.settings}>
         <label>
           Movement
-          <select
-            aria-label="Movement"
+          <GlassSelect
+            ariaLabel="Movement"
             value={effect}
-            onChange={(e) => {
-              setEffect(e.target.value as "rise" | "soft");
+            onChange={(v) => {
+              setEffect(v as "rise" | "soft");
               setTake((t) => t + 1);
             }}
-          >
-            <option value="rise">Rise into place</option>
-            <option value="soft">Come into focus</option>
-          </select>
+            options={[{ value: "rise", label: "Rise into place" }, { value: "soft", label: "Come into focus" }]}
+          />
         </label>
         <label>
           Word spacing in time <output>{pace} ms</output>
