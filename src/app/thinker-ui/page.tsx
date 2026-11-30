@@ -4,7 +4,7 @@ import { BrandMark } from './BrandMark';
 import { catalog } from './components/catalog';
 import SiteHeader from './SiteHeader';
 import LivingSections from './LivingSections';
-import GlassLab from './GlassLab';
+import PropPlayground from './PropPlayground';
 import AvatarCrowd from './AvatarCrowd';
 import HeroProof from './HeroProof';
 import styles from './page.module.css';
@@ -45,7 +45,7 @@ export default function ThinkerUIPage() {
       </section>
 
       <AvatarCrowd />
-      <GlassLab />
+      <PropPlayground />
       <LivingSections />
 
       <footer className={styles.footer}>
