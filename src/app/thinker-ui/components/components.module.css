@@ -101,3 +101,31 @@
 .apiTable tbody tr:nth-child(odd){background:var(--tg-hover)}
 .sideIntro h1 span{background:var(--tg-hover)}
 .heading h1,.gallery>h2,.workspace .title h2{font-family:var(--font-thinker-headline),var(--font-inter),sans-serif;font-weight:500}
+
+/* Sidebar as its own floating glass panel. */
+.library{grid-template-columns:250px minmax(0,1fr);gap:56px}
+.sidebar{
+  position:sticky;top:18px;max-height:calc(100vh - 36px);
+  display:flex;flex-direction:column;overflow:hidden;
+  padding:20px 14px 16px;border-radius:26px;
+  background:var(--tg-fill);
+  -webkit-backdrop-filter:var(--tg-bf);backdrop-filter:var(--tg-bf);
+  box-shadow:var(--tg-rim-shadow);
+}
+.sidebar nav{overflow:auto;scrollbar-width:none;padding:2px 2px 6px;margin-top:4px;
+  -webkit-mask-image:linear-gradient(#0000 0,#000 14px,#000 calc(100% - 16px),#0000 100%);
+  mask-image:linear-gradient(#0000 0,#000 14px,#000 calc(100% - 16px),#0000 100%);}
+.sidebar nav::-webkit-scrollbar{display:none}
+.searchLabel{position:relative;margin:18px 0 6px;font-size:0;line-height:0}
+.searchLabel::after{content:"/";position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  width:22px;height:22px;display:grid;place-items:center;border-radius:7px;
+  font-size:11px;color:var(--ui-muted);background:var(--tg-hover);box-shadow:inset 0 0 0 .5px var(--tg-edge)}
+.searchLabel input{font-size:12.5px;min-height:42px;padding-right:44px}
+.packHead strong{text-transform:uppercase;letter-spacing:.09em;font-size:10.5px;font-weight:600;color:var(--ui-muted)}
+.packHead small{display:none}
+.packHead em{background:transparent;padding:0;font-size:10.5px}
+.pack{border-top:0}
+.pack:last-child{border-bottom:0}
+.sideIntro h1{font-size:19px}
+.sideNote{font-size:11px;line-height:1.6;margin:14px 4px 0;padding-top:12px;border-top:.5px solid var(--tg-sep)}
+@media(max-width:700px){.sidebar{border-radius:22px;padding:16px 12px}.sidebar nav{mask-image:none;-webkit-mask-image:none;max-height:320px}}
