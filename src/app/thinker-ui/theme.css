@@ -1,35 +1,37 @@
 /* Thinker UI glass tokens. Every surface reads these; change them on any ancestor. */
 html[data-thinker-theme=dark]{
   color-scheme:dark;
-  --ui-bg:#070a10;--ui-text:#f6f8fb;--ui-muted:rgb(226 232 244 / .66);
-  --ui-control:rgb(255 255 255 / .13);--ui-well:rgb(255 255 255 / .075);
-  --ui-material-top:rgb(255 255 255 / .2);--ui-material-bottom:rgb(255 255 255 / .08);--ui-material-ink:#fff;--ui-material-muted:rgb(226 232 244 / .7);--ui-material-active:rgb(255 255 255 / .24);
-  --ui-focus:#7ce9f2;--ui-error:#ff8b80;
-  --tg-wall:radial-gradient(78rem 54rem at 64% -12%,rgb(226 236 250 / .1),transparent 62%),radial-gradient(62rem 44rem at 8% 112%,rgb(255 255 255 / .045),transparent 58%),#080a0d;
-  --tg-fill:rgb(30 36 50 / .5);--tg-fill-strong:rgb(28 33 46 / .74);--tg-fill-hi:rgb(70 78 98 / .55);--tg-clear:rgb(255 255 255 / .07);
-  --tg-blur:18px;--tg-sat:1.7;--tg-bf:blur(var(--tg-blur)) saturate(var(--tg-sat)) brightness(1.06);
-  --tg-edge:rgb(255 255 255 / .16);--tg-lit:rgb(255 255 255 / .55);--tg-lit-low:rgb(255 255 255 / .26);--tg-glow:rgb(255 255 255 / .05);
-  --tg-drop:rgb(0 0 0 / .22);--tg-drop-far:rgb(0 0 0 / .42);
-  --tg-accent:#f4f6fa;--tg-accent-2:#b9c3d1;--tg-accent-ink:#0a0c11;--tg-accent-glow:rgb(255 255 255 / .26);
-  --tg-track:rgb(255 255 255 / .16);--tg-inset:rgb(0 0 0 / .26);--tg-hover:rgb(255 255 255 / .1);--tg-sep:rgb(255 255 255 / .12);
-  --tg-ok:#5fe3a1;--tg-warn:#ffc15c;
-  --tg-well:rgb(10 14 24 / .32);--tg-track-well:rgb(10 14 24 / .34);--tg-thumb:rgb(255 255 255 / .22);
+  /* Sampled from glisse.kelvinzhang.com in its dark theme. */
+  --ui-bg:#141416;--ui-text:#fafafa;--ui-muted:#a1a1a6;
+  --ui-control:rgb(255 255 255 / .145);--ui-well:rgb(255 255 255 / .09);
+  --ui-material-top:rgb(255 255 255 / .18);--ui-material-bottom:rgb(255 255 255 / .07);--ui-material-ink:#fff;--ui-material-muted:rgb(235 235 245 / .7);--ui-material-active:rgb(255 255 255 / .2);
+  --ui-focus:#0091ff;--ui-error:#ff8b80;
+  --tg-wall:radial-gradient(84rem 58rem at 62% -14%,rgb(255 255 255 / .05),transparent 64%),radial-gradient(60rem 44rem at 4% 110%,rgb(255 255 255 / .028),transparent 58%),#111113;
+  --tg-fill:rgb(47 46 45 / .62);--tg-fill-strong:rgb(40 40 40 / .8);--tg-fill-hi:rgb(72 72 74 / .55);--tg-clear:rgb(255 255 255 / .07);
+  --tg-blur:18px;--tg-sat:1.5;--tg-bf:blur(var(--tg-blur)) saturate(var(--tg-sat)) brightness(1.04);
+  --tg-edge:rgb(255 255 255 / .14);--tg-lit:rgb(255 255 255 / .5);--tg-lit-low:rgb(255 255 255 / .22);--tg-glow:rgb(255 255 255 / .05);
+  --tg-drop:rgb(0 0 0 / .25);--tg-drop-far:rgb(0 0 0 / .45);
+  --tg-accent:#0091ff;--tg-accent-2:#57b0ff;--tg-accent-ink:#fff;--tg-accent-glow:rgb(0 145 255 / .35);
+  --tg-track:rgb(255 255 255 / .16);--tg-inset:rgb(0 0 0 / .3);--tg-hover:rgb(255 255 255 / .09);--tg-sep:rgb(255 255 255 / .1);
+  --tg-ok:#4ade80;--tg-warn:#fbbf24;
+  --tg-well:rgb(10 10 12 / .35);--tg-track-well:rgb(10 10 12 / .4);--tg-thumb:rgb(255 255 255 / .22);
 }
 html[data-thinker-theme=light]{
   color-scheme:light;
-  --ui-bg:#eef3f8;--ui-text:#0f1621;--ui-muted:rgb(30 42 62 / .62);
-  --ui-control:rgb(255 255 255 / .6);--ui-well:rgb(255 255 255 / .42);
-  --ui-material-top:rgb(255 255 255 / .82);--ui-material-bottom:rgb(255 255 255 / .5);--ui-material-ink:#101826;--ui-material-muted:rgb(30 42 62 / .64);--ui-material-active:rgb(255 255 255 / .9);
-  --ui-focus:#0a7f95;--ui-error:#c4372b;
-  --tg-wall:radial-gradient(74rem 52rem at 62% -10%,rgb(16 22 32 / .07),transparent 60%),radial-gradient(58rem 42rem at 12% 110%,rgb(16 22 32 / .04),transparent 58%),#f5f7f9;
-  --tg-fill:rgb(255 255 255 / .46);--tg-fill-strong:rgb(252 253 255 / .78);--tg-fill-hi:rgb(255 255 255 / .7);--tg-clear:rgb(255 255 255 / .16);
-  --tg-blur:18px;--tg-sat:1.9;--tg-bf:blur(var(--tg-blur)) saturate(var(--tg-sat)) brightness(1.02);
-  --tg-edge:rgb(20 30 60 / .09);--tg-lit:rgb(255 255 255 / 1);--tg-lit-low:rgb(255 255 255 / .7);--tg-glow:rgb(255 255 255 / .3);
-  --tg-drop:rgb(30 45 90 / .1);--tg-drop-far:rgb(30 45 90 / .18);
-  --tg-accent:#141a22;--tg-accent-2:#39424f;--tg-accent-ink:#ffffff;--tg-accent-glow:rgb(12 16 22 / .22);
-  --tg-track:rgb(30 45 80 / .16);--tg-inset:rgb(20 35 70 / .08);--tg-hover:rgb(20 35 70 / .06);--tg-sep:rgb(20 35 70 / .12);
-  --tg-ok:#14925a;--tg-warn:#b87100;
-  --tg-well:rgb(255 255 255 / .4);--tg-track-well:rgb(60 80 120 / .14);--tg-thumb:rgb(255 255 255 / .95);
+  /* Sampled from glisse.kelvinzhang.com in its light theme. */
+  --ui-bg:#f6f6f7;--ui-text:#0a0a0a;--ui-muted:#6b6b70;
+  --ui-control:rgb(0 0 0 / .1);--ui-well:rgb(0 0 0 / .055);
+  --ui-material-top:rgb(255 255 255 / .92);--ui-material-bottom:rgb(255 255 255 / .58);--ui-material-ink:#0a0a0a;--ui-material-muted:#6b6b70;--ui-material-active:rgb(255 255 255 / .95);
+  --ui-focus:#0088ff;--ui-error:#c4372b;
+  --tg-wall:radial-gradient(80rem 56rem at 58% -14%,rgb(255 255 255 / .95),transparent 62%),radial-gradient(62rem 46rem at 8% 112%,rgb(255 255 255 / .7),transparent 58%),#efeff1;
+  --tg-fill:rgb(236 235 234 / .62);--tg-fill-strong:rgb(252 252 252 / .82);--tg-fill-hi:rgb(255 255 255 / .82);--tg-clear:rgb(255 255 255 / .2);
+  --tg-blur:18px;--tg-sat:1.35;--tg-bf:blur(var(--tg-blur)) saturate(var(--tg-sat)) brightness(1.02);
+  --tg-edge:rgb(0 0 0 / .08);--tg-lit:rgb(255 255 255 / 1);--tg-lit-low:rgb(255 255 255 / .75);--tg-glow:rgb(255 255 255 / .35);
+  --tg-drop:rgb(20 20 30 / .08);--tg-drop-far:rgb(20 20 30 / .14);
+  --tg-accent:#0088ff;--tg-accent-2:#4aa8ff;--tg-accent-ink:#fff;--tg-accent-glow:rgb(0 136 255 / .3);
+  --tg-track:rgb(0 0 0 / .12);--tg-inset:rgb(0 0 0 / .07);--tg-hover:rgb(0 0 0 / .06);--tg-sep:rgb(0 0 0 / .1);
+  --tg-ok:#15803d;--tg-warn:#b45309;
+  --tg-well:rgb(0 0 0 / .045);--tg-track-well:rgb(0 0 0 / .1);--tg-thumb:#fff;
 }
 html{
   /* The lit rim: a hairline, light along the top, a softer line along the bottom, a faint inner glow, then the cast shadow. */
