@@ -24,6 +24,8 @@ export function MaterialMenu({
   return (
     <div
       className={styles.menu}
+      data-lens
+      data-lens-bevel="20"
       onKeyDown={(event) => {
         if (event.key === "Escape" && open) {
           event.preventDefault();

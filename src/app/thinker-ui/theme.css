@@ -1,14 +1,69 @@
-html[data-thinker-theme=dark]{--ui-bg:#191919;--ui-text:#f4f1e9;--ui-muted:#aaa49a;--ui-control:#30302e;--ui-well:#222221}
-html[data-thinker-theme=light]{--ui-bg:#eeeae2;--ui-text:#292820;--ui-muted:#59554b;--ui-control:#d9d4c9;--ui-well:#e1dcd0}
-[data-thinker-theme=light] .thinker-ui-surface{background:var(--ui-bg);color:var(--ui-text);color-scheme:light}
-[data-thinker-theme=dark] .thinker-ui-surface{color-scheme:dark}
-main.thinker-ui-surface{background-color:var(--ui-bg)!important;color:var(--ui-text);--color-text:var(--ui-text)}
+/* Thinker UI glass tokens. Every surface reads these; change them on any ancestor. */
+html[data-thinker-theme=dark]{
+  color-scheme:dark;
+  --ui-bg:#070a10;--ui-text:#f6f8fb;--ui-muted:rgb(226 232 244 / .66);
+  --ui-control:rgb(255 255 255 / .13);--ui-well:rgb(255 255 255 / .075);
+  --ui-material-top:rgb(255 255 255 / .2);--ui-material-bottom:rgb(255 255 255 / .08);--ui-material-ink:#fff;--ui-material-muted:rgb(226 232 244 / .7);--ui-material-active:rgb(255 255 255 / .24);
+  --ui-focus:#7ce9f2;--ui-error:#ff8b80;
+  --tg-wall:url('/glass/wall-dark.svg');
+  --tg-fill:rgb(34 40 54 / .5);--tg-fill-strong:rgb(28 33 46 / .74);--tg-fill-hi:rgb(70 78 98 / .55);--tg-clear:rgb(255 255 255 / .07);
+  --tg-blur:18px;--tg-sat:1.7;--tg-bf:blur(var(--tg-blur)) saturate(var(--tg-sat)) brightness(1.06);
+  --tg-edge:rgb(255 255 255 / .16);--tg-lit:rgb(255 255 255 / .55);--tg-lit-low:rgb(255 255 255 / .26);--tg-glow:rgb(255 255 255 / .05);
+  --tg-drop:rgb(0 0 0 / .22);--tg-drop-far:rgb(0 0 0 / .42);
+  --tg-accent:#34d3e4;--tg-accent-2:#1b8fd8;--tg-accent-ink:#03171c;--tg-accent-glow:rgb(52 211 228 / .45);
+  --tg-track:rgb(255 255 255 / .16);--tg-inset:rgb(0 0 0 / .26);--tg-hover:rgb(255 255 255 / .1);--tg-sep:rgb(255 255 255 / .12);
+  --tg-ok:#5fe3a1;--tg-warn:#ffc15c;
+  --tg-well:rgb(10 14 24 / .32);--tg-track-well:rgb(10 14 24 / .34);--tg-thumb:rgb(255 255 255 / .22);
+}
+html[data-thinker-theme=light]{
+  color-scheme:light;
+  --ui-bg:#eef3f8;--ui-text:#0f1621;--ui-muted:rgb(30 42 62 / .62);
+  --ui-control:rgb(255 255 255 / .6);--ui-well:rgb(255 255 255 / .42);
+  --ui-material-top:rgb(255 255 255 / .82);--ui-material-bottom:rgb(255 255 255 / .5);--ui-material-ink:#101826;--ui-material-muted:rgb(30 42 62 / .64);--ui-material-active:rgb(255 255 255 / .9);
+  --ui-focus:#0a7f95;--ui-error:#c4372b;
+  --tg-wall:url('/glass/wall-light.svg');
+  --tg-fill:rgb(255 255 255 / .46);--tg-fill-strong:rgb(252 253 255 / .78);--tg-fill-hi:rgb(255 255 255 / .7);--tg-clear:rgb(255 255 255 / .16);
+  --tg-blur:18px;--tg-sat:1.9;--tg-bf:blur(var(--tg-blur)) saturate(var(--tg-sat)) brightness(1.02);
+  --tg-edge:rgb(20 30 60 / .09);--tg-lit:rgb(255 255 255 / 1);--tg-lit-low:rgb(255 255 255 / .7);--tg-glow:rgb(255 255 255 / .3);
+  --tg-drop:rgb(30 45 90 / .1);--tg-drop-far:rgb(30 45 90 / .18);
+  --tg-accent:#0a9db4;--tg-accent-2:#0b6fd0;--tg-accent-ink:#fff;--tg-accent-glow:rgb(10 157 180 / .35);
+  --tg-track:rgb(30 45 80 / .16);--tg-inset:rgb(20 35 70 / .08);--tg-hover:rgb(20 35 70 / .06);--tg-sep:rgb(20 35 70 / .12);
+  --tg-ok:#14925a;--tg-warn:#b87100;
+  --tg-well:rgb(255 255 255 / .4);--tg-track-well:rgb(60 80 120 / .14);--tg-thumb:rgb(255 255 255 / .95);
+}
+html{
+  /* The lit rim: a hairline, light along the top, a softer line along the bottom, a faint inner glow, then the cast shadow. */
+  --tg-rim:inset 0 0 0 .5px var(--tg-edge),inset 0 1.5px 0 -.5px var(--tg-lit),inset 0 -1.5px 1px -1px var(--tg-lit-low),inset 0 0 18px var(--tg-glow);
+  --tg-rim-shadow:var(--tg-rim),0 1px 2px var(--tg-drop),0 14px 34px -10px var(--tg-drop-far);
+  --tg-rim-shadow-sm:var(--tg-rim),0 1px 2px var(--tg-drop),0 6px 14px -6px var(--tg-drop-far);
+  --tg-well-shadow:inset 0 0 0 .5px var(--tg-edge),inset 0 2px 5px var(--tg-inset),0 1px 0 var(--tg-glow);
+  --tg-ease:cubic-bezier(.25,.1,.25,1);--tg-spring:cubic-bezier(.3,1.5,.4,1);
+}
+html:has(main.thinker-ui-surface),body:has(main.thinker-ui-surface){background-color:var(--ui-bg)!important}
+main.thinker-ui-surface{background:transparent!important;color:var(--ui-text);--color-text:var(--ui-text)}
 .thinker-ui-surface h1,.thinker-ui-surface h2,.thinker-ui-surface h3{color:inherit}
-[data-thinker-theme=light] .thinker-ui-surface{--color-text:#292820}
-html[data-thinker-theme=dark]{--ui-material-top:#646462;--ui-material-bottom:#242423;--ui-material-ink:#eee8dc;--ui-material-muted:#b5b0a4;--ui-material-active:#9b998f88;--ui-focus:#e8d9b5}
-html[data-thinker-theme=light]{--ui-material-top:#e2ddd0;--ui-material-bottom:#b4ad9d;--ui-material-ink:#333127;--ui-material-muted:#625b4d;--ui-material-active:#fff9eb99;--ui-focus:#675b42}
-html:has(main.thinker-ui-surface),body:has(main.thinker-ui-surface){background-color:var(--ui-bg,#191919)!important}
-html[data-thinker-theme=light]{--ui-error:#a43f31}
+
+/* Wallpaper: glass needs something behind it to bend. */
+.tg-wall{position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--tg-wall) center/cover no-repeat;transform:translateZ(0)}
+.tg-wall::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 0,transparent 40%,rgb(0 0 0 / .28))}
+html[data-thinker-theme=light] .tg-wall::after{background:radial-gradient(120% 90% at 50% 0,transparent 55%,rgb(255 255 255 / .35))}
+
+/* Plain glass for any element. */
+.tg-glass{position:relative;background:var(--tg-fill);-webkit-backdrop-filter:var(--tg-bf);backdrop-filter:var(--tg-bf);box-shadow:var(--tg-rim-shadow)}
+.tg-glass.tg-clear{--tg-blur:2px;background:var(--tg-clear)}
+.tg-glass.tg-strong{background:var(--tg-fill-strong)}
+[data-glass]::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle 160px at var(--tg-x,50%) var(--tg-y,50%),rgb(255 255 255 / .2),transparent 70%);opacity:0;transition:opacity .25s var(--tg-ease)}
+[data-glass]:hover::after,[data-glass][data-pressed]::after{opacity:1}
+html[data-thinker-theme=light] [data-glass]::after{background:radial-gradient(circle 160px at var(--tg-x,50%) var(--tg-y,50%),rgb(255 255 255 / .75),transparent 70%)}
+
+/* The lens. Chromium bends the backdrop; elsewhere the frost above is all you get. */
+html[data-tg-lens=on] [data-lens]{-webkit-backdrop-filter:blur(var(--tg-lens-blur,3px)) var(--tg-lens,) saturate(var(--tg-sat)) brightness(1.05);backdrop-filter:blur(var(--tg-lens-blur,3px)) var(--tg-lens,) saturate(var(--tg-sat)) brightness(1.05)}
+
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){
+  html{--tg-bf:none}
+  html[data-thinker-theme=dark]{--tg-fill:#1c212e;--tg-fill-strong:#161a25;--tg-clear:#262c3a}
+  html[data-thinker-theme=light]{--tg-fill:#f4f7fb;--tg-fill-strong:#fff;--tg-clear:#e9eef6}
+}
 /* View-transition reveal is the switch feedback, never a blocking loader. */
 ::view-transition-old(root){animation:none;z-index:1}
 ::view-transition-new(root){animation:thinker-light-reveal .7s cubic-bezier(.22,.75,.2,1) both;mix-blend-mode:normal;z-index:2}

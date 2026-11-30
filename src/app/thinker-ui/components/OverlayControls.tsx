@@ -42,6 +42,9 @@ export function MaterialDialog({
     <dialog
       ref={ref}
       className={`${s.dialog} ${side === "right" ? s.drawer : ""}`}
+      data-lens
+      data-lens-bevel="26"
+      data-lens-scale="30"
       aria-labelledby={titleId}
       aria-describedby={description ? descriptionId : undefined}
       onKeyDown={(event) => {
