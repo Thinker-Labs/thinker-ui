@@ -302,3 +302,19 @@
 .gallery>h2{font-weight:650;letter-spacing:-1.4px}
 .packItems a{font-size:13px}
 .category a{font-size:13px}
+/* Phone: every control meets a 44px touch target, nothing smaller. */
+@media(max-width:700px){
+ .sideControls button{min-height:44px !important;padding:10px 14px !important;font-size:12px !important}
+ .packHead{min-height:44px}
+ .galleryLink{min-height:44px;display:inline-flex;align-items:center;margin:0}
+ .libraryBrand{min-height:44px}
+ .mobileBrowse>button{min-height:48px}
+ .previewTools button{min-height:44px}
+ .pager a{min-height:56px}
+}
+/* One surface per card: the preview sits on the card, not in a well inside it. */
+.galleryCard{background:var(--ui-well);padding:0;border-radius:24px}
+.galleryCard>div{background:transparent !important;box-shadow:none !important;padding:24px 18px;min-height:260px}
+.galleryCard>a{padding:14px 18px 16px}
+/* One search while browsing the collection: the page's own. */
+.searchMuted{display:none}
