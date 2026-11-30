@@ -10,6 +10,22 @@ const num = (v: string | undefined, d: number) => (v !== undefined && v !== '' &
  * Without it, glass still frosts and tints; it just does not bend.
  */
 export default function GlassRuntime() {
+  // "/" jumps to the collection search, the way a docs site should.
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
+      const t = e.target as HTMLElement | null;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      const search = document.querySelector<HTMLInputElement>('#collection-browser input[type="search"]');
+      if (!search) return;
+      e.preventDefault();
+      search.focus();
+      search.select();
+    }
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
   useEffect(() => {
     const root = document.documentElement;
     const reduced = matchMedia('(prefers-reduced-transparency: reduce)').matches;
