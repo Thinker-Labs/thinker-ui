@@ -5,7 +5,7 @@ html[data-thinker-theme=dark]{
   --ui-control:rgb(255 255 255 / .13);--ui-well:rgb(255 255 255 / .075);
   --ui-material-top:rgb(255 255 255 / .2);--ui-material-bottom:rgb(255 255 255 / .08);--ui-material-ink:#fff;--ui-material-muted:rgb(226 232 244 / .7);--ui-material-active:rgb(255 255 255 / .24);
   --ui-focus:#7ce9f2;--ui-error:#ff8b80;
-  --tg-wall:url('/glass/wall-dark.svg');
+  --tg-wall:radial-gradient(78rem 54rem at 64% -12%,rgb(52 211 228 / .17),transparent 62%),radial-gradient(62rem 44rem at 8% 112%,rgb(52 211 228 / .07),transparent 58%),#080a0d;
   --tg-fill:rgb(30 36 50 / .5);--tg-fill-strong:rgb(28 33 46 / .74);--tg-fill-hi:rgb(70 78 98 / .55);--tg-clear:rgb(255 255 255 / .07);
   --tg-blur:18px;--tg-sat:1.7;--tg-bf:blur(var(--tg-blur)) saturate(var(--tg-sat)) brightness(1.06);
   --tg-edge:rgb(255 255 255 / .16);--tg-lit:rgb(255 255 255 / .55);--tg-lit-low:rgb(255 255 255 / .26);--tg-glow:rgb(255 255 255 / .05);
@@ -21,7 +21,7 @@ html[data-thinker-theme=light]{
   --ui-control:rgb(255 255 255 / .6);--ui-well:rgb(255 255 255 / .42);
   --ui-material-top:rgb(255 255 255 / .82);--ui-material-bottom:rgb(255 255 255 / .5);--ui-material-ink:#101826;--ui-material-muted:rgb(30 42 62 / .64);--ui-material-active:rgb(255 255 255 / .9);
   --ui-focus:#0a7f95;--ui-error:#c4372b;
-  --tg-wall:url('/glass/wall-light.svg');
+  --tg-wall:radial-gradient(74rem 52rem at 62% -10%,rgb(10 157 180 / .11),transparent 60%),radial-gradient(58rem 42rem at 12% 110%,rgb(11 111 208 / .06),transparent 58%),#f5f7f9;
   --tg-fill:rgb(255 255 255 / .46);--tg-fill-strong:rgb(252 253 255 / .78);--tg-fill-hi:rgb(255 255 255 / .7);--tg-clear:rgb(255 255 255 / .16);
   --tg-blur:18px;--tg-sat:1.9;--tg-bf:blur(var(--tg-blur)) saturate(var(--tg-sat)) brightness(1.02);
   --tg-edge:rgb(20 30 60 / .09);--tg-lit:rgb(255 255 255 / 1);--tg-lit-low:rgb(255 255 255 / .7);--tg-glow:rgb(255 255 255 / .3);
@@ -45,8 +45,9 @@ main.thinker-ui-surface{background:transparent!important;color:var(--ui-text);--
 
 /* Wallpaper: glass needs something behind it to bend. */
 .tg-wall{position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--tg-wall) center/cover no-repeat;transform:translateZ(0)}
-.tg-wall::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(4 7 13 / .42),rgb(4 7 13 / .42)),radial-gradient(120% 90% at 50% 0,transparent 40%,rgb(0 0 0 / .3))}
-html[data-thinker-theme=light] .tg-wall::after{background:linear-gradient(rgb(255 255 255 / .12),rgb(255 255 255 / .12)),radial-gradient(120% 90% at 50% 0,transparent 55%,rgb(255 255 255 / .35))}
+/* Fine grain so the glass has texture to bend, not colour. */
+.tg-wall::after{content:"";position:absolute;inset:0;opacity:.055;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");background-size:160px 160px}
+html[data-thinker-theme=light] .tg-wall::after{opacity:.05}
 
 /* Plain glass for any element. */
 .tg-glass{position:relative;background:var(--tg-fill);-webkit-backdrop-filter:var(--tg-bf);backdrop-filter:var(--tg-bf);box-shadow:var(--tg-rim-shadow)}

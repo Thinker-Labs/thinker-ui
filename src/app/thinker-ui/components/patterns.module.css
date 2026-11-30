@@ -62,9 +62,9 @@
   border-radius: 25px;
   padding: 12px 19px;
   background: linear-gradient(145deg, #f4eedf, #c8bea6);
-  color: #343127;
+  color: var(--ui-text);
   box-shadow:
-    0 3px 0 #8c826b,
+    0 3px 0 var(--tg-accent),
     0 8px 12px #0003;
   min-height: 44px;
   font: 12px system-ui;
@@ -117,7 +117,7 @@
 }
 .plan input:checked + .stepNumber {
   background: #bfb398;
-  color: #343127;
+  color: var(--ui-text);
   box-shadow:
     inset 1px 2px 2px #fffc,
     0 4px 6px #0002;
@@ -201,7 +201,7 @@
   padding: 28px;
   border-radius: 23px;
   background: linear-gradient(145deg, #f4efdf, #d0c7b2);
-  color: #38352d;
+  color: var(--ui-text);
   box-shadow:
     inset 1px 2px 2px #ffff,
     0 7px 0 #a49a82,
@@ -227,7 +227,7 @@
 .receipt h3 {
   font: 24px/1.2 system-ui;
   letter-spacing: -1px;
-  color: #38352d !important;
+  color: var(--ui-text) !important;
   margin: 22px 0;
 }
 .receipt ul {
@@ -483,7 +483,7 @@
 .reveal button {
   margin-top: 8px;
   box-shadow:
-    0 3px 0 #8c826b,
+    0 3px 0 var(--tg-accent),
     0 6px 9px #0002;
 }
 .revealContent {
