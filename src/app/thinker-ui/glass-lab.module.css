@@ -1,0 +1,21 @@
+.section{max-width:1180px;margin:0 auto;padding:clamp(48px,7vw,96px) 22px;color:var(--ui-text)}
+.copy{text-align:center;margin-bottom:38px}
+.copy h2{margin:0 0 18px;font-family:var(--font-thinker-headline),var(--font-inter),sans-serif;font-weight:500;font-size:clamp(36px,4.6vw,62px);line-height:1.02;letter-spacing:-.05em}
+.copy h2 span{color:color-mix(in srgb,var(--ui-text) 62%,transparent)}
+.copy p{margin:0 auto;max-width:440px;font-size:15px;line-height:1.7;color:var(--ui-muted)}
+.lab{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,.85fr);gap:18px;align-items:stretch}
+.view{position:relative;min-height:480px;border-radius:44px;overflow:hidden;isolation:isolate;box-shadow:var(--tg-rim-shadow);background:var(--tg-wall) 30% 40%/cover}
+.view::before{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0 / .18),rgb(0 0 0 / .18));z-index:-1}
+html[data-thinker-theme=light] .view::before{background:rgb(255 255 255 / .1)}
+.words{position:absolute;inset:0;margin:0;display:grid;place-content:center;text-align:center;font-family:var(--font-thinker-headline),sans-serif;font-weight:600;font-size:clamp(84px,12vw,170px);line-height:.92;letter-spacing:-.06em;color:#fff;mix-blend-mode:normal;pointer-events:none;text-shadow:0 4px 50px rgb(0 0 0 / .25)}
+html[data-thinker-theme=light] .words{color:#0f1621;text-shadow:none}
+.lensFrame{position:absolute;inset:0}
+.lensFrame>button{--tg-lens-blur:calc(var(--lab-blur) * .25);background:var(--lab-tint)}
+.panel{display:flex;flex-direction:column;gap:20px;padding:26px;border-radius:44px;background:var(--tg-fill);-webkit-backdrop-filter:var(--tg-bf);backdrop-filter:var(--tg-bf);box-shadow:var(--tg-rim-shadow)}
+.panel>*{width:100%!important;max-width:100%}
+.row{display:flex;align-items:center;gap:16px}
+.row>span:first-child,.row>div:first-child{flex:none}
+.rowText{display:flex;flex-direction:column;gap:2px;font-size:14px}
+.rowText small{color:var(--ui-muted);font-size:12px}
+.note{text-align:center;font-size:12px;color:var(--ui-muted);margin:18px 0 0}
+@media(max-width:900px){.lab{grid-template-columns:1fr}.view{min-height:380px;border-radius:36px}.panel{border-radius:36px}}
