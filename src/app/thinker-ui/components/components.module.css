@@ -153,3 +153,24 @@
 .sidebar.rail .galleryLink{display:none}
 .sidebar.rail .railToggle{position:static;margin:0 auto 10px}
 .library:has(.sidebar.rail){grid-template-columns:86px minmax(0,1fr);gap:34px}
+
+/* No separate header strip: the brand lives at the top of the panel, content starts at the top. */
+.page{padding-top:0}
+.library{margin:16px auto 90px;grid-template-columns:262px minmax(0,1fr);gap:40px}
+.sidebar{top:14px;max-height:calc(100vh - 28px);padding:16px 14px 14px}
+.sideBrand{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 4px 14px;margin-bottom:6px;border-bottom:.5px solid var(--tg-sep)}
+.sideBrand .libraryBrand{font-size:15px;gap:9px;display:inline-flex;align-items:center;min-height:38px}
+.sideControls{display:flex;align-items:center;gap:4px}
+.workspace{padding-top:2px}
+.workspace .title{margin-bottom:12px;align-items:center}
+.workspace .title h2{font-size:clamp(26px,2.7vw,38px);letter-spacing:-1.4px}
+.workspace .title p{margin:0 0 6px}
+.lead{font-size:13.5px;line-height:1.7;margin:0 0 16px;max-width:640px}
+.toolbar{margin:0 0 12px}
+.previewTools{margin:0 0 10px}
+.previewStage{padding:0}
+.previewHint{margin:8px 0 0}
+@media(max-width:700px){.sideBrand{padding-bottom:10px}.library{margin-top:8px}}
+.sideBrand{flex-direction:row;align-items:center;justify-content:flex-start;padding-right:34px}
+.sideControls{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin:10px 2px 0}
+.sideNote{margin-top:10px}
