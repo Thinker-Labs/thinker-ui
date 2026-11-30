@@ -214,3 +214,36 @@
 .previewFrame{background:var(--tg-well);border-radius:26px;box-shadow:var(--tg-well-shadow);padding:8px}
 .previewStage{display:flex;justify-content:center}
 .previewFrame{background:var(--tg-well) !important;box-shadow:var(--tg-well-shadow);border-radius:26px;padding:8px}
+.sideControls button{padding:6px 10px !important;font-size:10.5px !important;min-height:30px !important}
+.sideControls{padding:0 2px;margin:8px 0 0}
+
+/* Flush left: 16px gutter, content centred in what is left. */
+.page{padding-left:16px;padding-right:24px}
+.library{max-width:none;margin:16px 0 90px;gap:36px}
+.workspace{max-width:1120px;margin:0 auto;width:100%}
+
+/* The panel's footer must never be pushed out of the panel. */
+.sidebar nav{flex:1 1 auto;min-height:0}
+.sideControls,.sideNote{flex:none}
+.sidebar{padding-bottom:12px}
+/* The preview is a stage, not a void. */
+.previewStage{min-height:0}
+.previewFrame>div,.previewFrame{min-height:0 !important}
+.workspace .demo{min-height:300px}
+.sidebar nav{max-height:calc(100vh - 390px)}
+@media(max-width:700px){.sidebar nav{max-height:300px}}
+
+/* Definite height so the footer is always pinned inside the panel, never clipped. */
+.sidebar{height:calc(100vh - 32px);max-height:calc(100vh - 32px)}
+.sidebar nav{max-height:none;flex:1 1 auto;min-height:0}
+@media(max-width:700px){.sidebar{height:auto;max-height:none}.sidebar nav{max-height:300px;flex:none}}
+.sidebar{padding-bottom:14px}
+.sideNote{margin:8px 0 0;padding-top:10px;font-size:10px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sidebar nav{max-height:none}
+/* The page already carries a footer credit; the panel ends with its controls so nothing can clip. */
+.sideNote{display:none}
+/* Keep the last nav row clear of the scroll fade. */
+.sidebar nav{padding-bottom:22px;mask-image:linear-gradient(#0000 0,#000 10px,#000 calc(100% - 22px),#0000 100%);-webkit-mask-image:linear-gradient(#0000 0,#000 10px,#000 calc(100% - 22px),#0000 100%)}
+/* No rules between sections; space does the separating. */
+.sideBrand{border-bottom:0;padding-bottom:10px;margin-bottom:2px}
+.detailsFold{border-top:0;padding-top:0;margin-top:22px}
