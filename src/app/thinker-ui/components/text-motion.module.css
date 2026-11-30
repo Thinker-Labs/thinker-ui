@@ -1,6 +1,6 @@
 .text {
   font:
-    450 clamp(32px, 4vw, 55px)/1.12 var(--font-inter),
+    450 clamp(32px, 4vw, 55px)/1.12 var(--font-geist),
     system-ui;
   letter-spacing: -0.055em;
   color: var(--ui-text, #f5f0e2);
@@ -35,7 +35,7 @@
   width: 100%;
   max-width: 650px;
   font:
-    12px/1.7 var(--font-inter),
+    12px/1.7 var(--font-geist),
     system-ui;
   color: var(--ui-text, #f5f0e2);
 }

@@ -1,4 +1,4 @@
-.page{color:var(--ui-text);min-height:100svh;font-family:var(--font-inter),Arial,sans-serif;overflow:clip;isolation:isolate}
+.page{color:var(--ui-text);min-height:100svh;font-family:var(--font-geist),Arial,sans-serif;overflow:clip;isolation:isolate}
 .page *{box-sizing:border-box}
 .page a{text-decoration:none;color:inherit}
 .page a:focus-visible{outline:2px solid var(--ui-focus);outline-offset:5px}
@@ -23,7 +23,7 @@
 /* Hero */
 .hero{position:relative;text-align:center;padding:clamp(56px,9vh,110px) 24px 90px;scroll-margin-top:0}
 .heroStage{position:relative;max-width:1100px;margin:0 auto}
-.hero h1{font-family:var(--font-thinker-headline),var(--font-inter),sans-serif;font-weight:500;font-size:clamp(60px,9.4vw,132px);line-height:1;letter-spacing:-.065em;margin:0;padding:.12em 0 .14em;color:var(--ui-text);pointer-events:none;text-shadow:0 2px 40px rgb(0 0 0 / .18)}
+.hero h1{font-family:var(--font-thinker-headline),var(--font-geist),sans-serif;font-weight:500;font-size:clamp(60px,9.4vw,132px);line-height:1;letter-spacing:-.065em;margin:0;padding:.12em 0 .14em;color:var(--ui-text);pointer-events:none;text-shadow:0 2px 40px rgb(0 0 0 / .18)}
 .hero h1>span{color:color-mix(in srgb,var(--ui-text) 64%,transparent)}
 .intro{font-size:17px;line-height:1.65;color:var(--ui-muted);margin:26px auto 0;max-width:500px;letter-spacing:-.2px}
 .actions{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:30px;flex-wrap:wrap}

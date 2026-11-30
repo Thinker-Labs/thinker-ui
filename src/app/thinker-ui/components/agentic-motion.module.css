@@ -15,7 +15,7 @@
   --ag-well: #f5f6f8;
   --ag-accent: #2563eb;
   --ag-on: #16a34a;
-  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   color: var(--ag-text);
 }
 :global(html[data-thinker-theme="dark"]) .reveal,

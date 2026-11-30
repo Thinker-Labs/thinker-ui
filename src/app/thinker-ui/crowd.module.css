@@ -1,6 +1,6 @@
 .section{max-width:1260px;margin:0 auto;padding:clamp(28px,4vw,56px) 22px clamp(36px,4.5vw,64px);color:var(--ui-text);position:relative}
 .copy{text-align:center;margin-bottom:34px}
-.copy h2{margin:0 0 20px;font-family:var(--font-thinker-headline),var(--font-inter),sans-serif;font-weight:500;font-size:clamp(34px,4vw,54px);line-height:1.03;letter-spacing:-.05em}
+.copy h2{margin:0 0 20px;font-family:var(--font-thinker-headline),var(--font-geist),sans-serif;font-weight:500;font-size:clamp(34px,4vw,54px);line-height:1.03;letter-spacing:-.05em}
 .copy h2 span{color:color-mix(in srgb,var(--ui-text) 62%,transparent)}
 .body{margin:0 auto 22px;max-width:460px;font-size:15px;line-height:1.65;color:var(--ui-muted)}
 .link{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;background:var(--tg-fill);-webkit-backdrop-filter:var(--tg-bf);backdrop-filter:var(--tg-bf);box-shadow:var(--tg-rim-shadow-sm);color:inherit;font-size:13px;font-weight:600;text-decoration:none;transition:transform .5s var(--tg-spring)}

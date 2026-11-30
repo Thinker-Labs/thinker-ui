@@ -72,3 +72,7 @@ html[data-tg-lens=on] [data-lens]{-webkit-backdrop-filter:blur(var(--tg-lens-blu
 ::view-transition-new(root){animation:thinker-light-reveal .7s cubic-bezier(.22,.75,.2,1) both;mix-blend-mode:normal;z-index:2}
 @keyframes thinker-light-reveal{from{clip-path:circle(0px at var(--reveal-x,50%) var(--reveal-y,50%))}to{clip-path:circle(var(--reveal-r,150vmax) at var(--reveal-x,50%) var(--reveal-y,50%))}}
 @media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
+
+/* Type: Geist for text, Geist Mono for code. Sizes stay with each surface. */
+.thinker-ui-surface{font-family:var(--font-geist),ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-synthesis-weight:none}
+.thinker-ui-surface code,.thinker-ui-surface pre,.thinker-ui-surface kbd{font-family:var(--font-geist-mono),ui-monospace,"SF Mono",Menlo,monospace;font-variant-numeric:tabular-nums}

@@ -1,5 +1,5 @@
 .dialog {
-  font: 14px/1.7 var(--font-inter), system-ui;
+  font: 14px/1.7 var(--font-geist), system-ui;
   width: 440px;
   max-width: calc(100vw - 36px);
   max-height: calc(100dvh - 40px);
@@ -50,7 +50,7 @@
   cursor: pointer;
 }
 .dialog h2 {
-  font: 600 30px/1.1 var(--font-inter), system-ui;
+  font: 600 30px/1.1 var(--font-geist), system-ui;
   letter-spacing: -1.1px;
   max-width: 330px;
   margin: 0 0 14px;
@@ -68,7 +68,7 @@
 .modalBody button,
 .trigger,
 .popover button {
-  font: 550 13px var(--font-inter), system-ui;
+  font: 550 13px var(--font-geist), system-ui;
   border: 0;
   border-radius: 999px;
   min-height: 46px;
@@ -93,7 +93,7 @@
 .modalBody input {
   box-sizing: border-box;
   width: 100%;
-  font: 14px var(--font-inter), system-ui;
+  font: 14px var(--font-geist), system-ui;
   padding: 0 20px;
   border-radius: 999px;
   min-height: 48px;
@@ -150,7 +150,7 @@
   box-shadow: var(--tg-rim-shadow-sm);
 }
 .popover {
-  font: 12px/1.8 var(--font-inter), system-ui;
+  font: 12px/1.8 var(--font-geist), system-ui;
   position: fixed;
   inset: auto;
   top: 50%;
@@ -174,7 +174,7 @@
   background: rgb(8 12 24 / 0.12);
 }
 .popover h3 {
-  font: 600 20px/1.2 var(--font-inter), system-ui;
+  font: 600 20px/1.2 var(--font-geist), system-ui;
   letter-spacing: -0.5px;
   margin: 0 0 14px;
 }
@@ -221,7 +221,7 @@
   backdrop-filter: var(--tg-bf);
   color: var(--ui-text);
   border-radius: 20px;
-  font: 12px/1.6 var(--font-inter), system-ui;
+  font: 12px/1.6 var(--font-geist), system-ui;
   box-shadow: var(--tg-rim-shadow-sm);
   opacity: 0;
   visibility: hidden;
