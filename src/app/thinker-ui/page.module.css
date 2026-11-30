@@ -46,3 +46,10 @@
 @media(max-width:760px){.header{top:9px;width:calc(100% - 22px);margin-top:9px;padding:6px 8px 6px 16px}.brand{font-size:14px}.nav a{padding:0 11px;font-size:12px}.hero{padding:44px 20px 70px}.hero h1{font-size:clamp(52px,15vw,84px)}.intro{font-size:15px}.footer{flex-wrap:wrap;border-radius:32px;padding:20px}.footer p{order:3;width:100%}.footerLinks{order:2;width:100%}}
 @media(max-width:420px){.brand{font-size:0;gap:0}.smallBrand{font-size:30px}}
 @media(prefers-reduced-motion:reduce){.page *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Narrow screens: the lens would sit on the body copy, so it keeps to the headline and shrinks. */
+@media(max-width:760px){
+  .heroStage button{--lens-size:150px !important}
+  .intro,.actions{position:relative;z-index:3}
+}
+@media(max-width:430px){.hero h1{font-size:clamp(40px,12.4vw,58px)}}
