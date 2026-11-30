@@ -1,5 +1,6 @@
 "use client";
 import { useId } from "react";
+import { GlassSelect } from "./GlassSelect";
 import s from "./forms.module.css";
 export function MaterialCheckbox({
   checked,
@@ -157,18 +158,14 @@ export function MaterialSelect({
   return (
     <div className={s.field}>
       <label htmlFor={id}>{label}</label>
-      <select
-        className={s.select}
+      <GlassSelect
         id={id}
+        ariaLabel={label}
+        className={s.glassSelect}
         value={value}
-        onChange={(e) => onChange(e.target.value)}
-      >
-        {items.map((i) => (
-          <option value={i.id} key={i.id}>
-            {i.label}
-          </option>
-        ))}
-      </select>
+        onChange={onChange}
+        options={items.map((i) => ({ value: i.id, label: i.label }))}
+      />
     </div>
   );
 }
