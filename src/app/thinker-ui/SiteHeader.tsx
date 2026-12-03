@@ -12,6 +12,7 @@ export default function SiteHeader() {
   const { light, setLight } = useThinkerTheme();
   const path = usePathname() ?? '';
   const onComponents = path.includes('/components');
+  const onMcp = path.includes('/thinker-ui/mcp');
   const bar = useRef<HTMLElement>(null);
   const pathRef = useRef<SVGPathElement>(null);
   const glassRef = useRef<HTMLDivElement>(null);
@@ -83,7 +84,7 @@ export default function SiteHeader() {
     if (bar.current) ro.observe(bar.current);
     document.fonts?.ready.then(fit);
     return () => ro.disconnect();
-  }, [shape, aim, measure, activeTab, onComponents]);
+  }, [shape, aim, measure, activeTab, onComponents, onMcp]);
 
   // Draggable pill: grab the bar's own background (never its links or the theme
   // switch), drag it around with rubber-band resistance, and on release it
@@ -197,7 +198,7 @@ export default function SiteHeader() {
       <nav className={s.nav} aria-label="Thinker UI navigation" ref={navRef} onPointerOver={onTabOver} onPointerLeave={onNavLeave}>
         <span ref={pillRef} className={s.navPill} aria-hidden="true" />
         <Link data-tab className={s.primaryLink} href="/thinker-ui/components" aria-current={onComponents ? 'page' : undefined}>Components</Link>
-        <Link data-tab href="/thinker-ui#mcp">MCP</Link>
+        <Link data-tab href="/thinker-ui/mcp" aria-current={onMcp ? 'page' : undefined}>MCP</Link>
         <a data-tab className={s.thinkerLabTab} href="/">
           <span className={s.labPrefix}>{'Thinker\u00a0'}</span>Lab
         </a>
