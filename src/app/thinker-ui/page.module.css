@@ -165,4 +165,4 @@ html[data-thinker-theme=light] .nav a{box-shadow:inset 0 .5px 0 #fff}
 @media(max-width:760px){.header{min-width:0;height:48px;min-height:48px}.brand{margin-right:30px;padding-left:10px;font-size:13px}.nav{height:34px;gap:3px}.nav a{min-height:26px;padding:0 8px;font-size:11.5px}.navPill{top:4px;height:26px}.themeSwitch{width:26px;height:26px}}
 
 /* Tabs sit nearer the logo; toggle stays at the end (desktop). */
-@media(min-width:761px){.brand{margin-right:20px}.nav{flex:1}.themeSwitch{margin-left:auto}}
+@media(min-width:761px){.brand{margin-right:56px}.nav{padding-left:48px}.nav{flex:1}.themeSwitch{margin-left:auto}}
