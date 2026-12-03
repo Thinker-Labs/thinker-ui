@@ -79,6 +79,41 @@
       }
     ]
   },
+  "hold-confirm": {
+    "exportName": "HoldToConfirm",
+    "props": [
+      {
+        "name": "onConfirm",
+        "required": true,
+        "type": "() => void"
+      },
+      {
+        "name": "children",
+        "required": false,
+        "type": "React.ReactNode"
+      },
+      {
+        "name": "doneLabel",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "holdMs",
+        "required": false,
+        "type": "number"
+      },
+      {
+        "name": "resetMs",
+        "required": false,
+        "type": "number"
+      },
+      {
+        "name": "disabled",
+        "required": false,
+        "type": "boolean"
+      }
+    ]
+  },
   "input": {
     "exportName": "MaterialInput",
     "props": [
