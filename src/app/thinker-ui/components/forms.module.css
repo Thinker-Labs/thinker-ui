@@ -117,10 +117,10 @@
 }
 .range::-webkit-slider-thumb {
   appearance: none;
-  width: 30px;
-  height: 30px;
+  width: calc(30px + var(--stretch, 0) * 1px);
+  height: calc(30px - var(--stretch, 0) * 0.5px);
   background: linear-gradient(145deg, #fffdf2, #c6bda8);
-  border-radius: 50%;
+  border-radius: 999px;
   box-shadow:
     inset 1px 2px 2px white,
     0 4px 5px #0005;
@@ -155,8 +155,22 @@
   font-size: 22px;
   box-shadow: 0 3px 5px #0003;
   cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.45s var(--tg-spring, cubic-bezier(0.3, 1.5, 0.4, 1)), box-shadow 0.3s;
+}
+.stepper button:active:not(:disabled) {
+  transform: scale(0.86, 0.8);
+  box-shadow: 0 1px 2px #0003;
+  transition-duration: 0.08s;
+}
+.stepper button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 .stepper output {
+  display: inline-block;
+  min-width: 2ch;
+  text-align: center;
   font-variant-numeric: tabular-nums;
   font-size: 18px;
 }
@@ -259,6 +273,9 @@
   transform: translateY(-2px);
 }
 @media (prefers-reduced-motion: reduce) {
+  .stepper button {
+    transition: none;
+  }
   .tags button,
   .choice {
     transition: none;

@@ -7,6 +7,7 @@ import LivingSections from './LivingSections';
 import PropPlayground from './PropPlayground';
 import SourceBreadth from './SourceBreadth';
 import HeroProof from './HeroProof';
+import DotField from './DotField';
 import styles from './page.module.css';
 
 export const metadata: Metadata = {
@@ -23,6 +24,7 @@ export default function ThinkerUIPage() {
       <SiteHeader />
 
       <section id="overview" className={styles.hero} aria-labelledby="ui-title">
+        <DotField className={styles.dots} />
         <div className={styles.heroStage}>
           <h1 id="ui-title">
             Interface

@@ -1,5 +1,6 @@
 "use client";
-import { useId } from "react";
+import { useEffect, useId, useRef } from "react";
+import { useSpring } from "./useSpring";
 import { GlassSelect } from "./GlassSelect";
 import s from "./forms.module.css";
 export function MaterialCheckbox({
@@ -80,6 +81,12 @@ export function MaterialSlider({
   unit?: string;
 }) {
   const id = useId();
+  const input = useRef<HTMLInputElement>(null);
+  const last = useRef(value);
+  const stretch = useSpring(0, (x) => {
+    input.current?.style.setProperty("--stretch", x.toFixed(2));
+  }, { stiffness: 260, damping: 12 });
+  const span = Math.max(1, max - min);
   return (
     <div className={s.field}>
       <div className={s.top}>
@@ -90,6 +97,7 @@ export function MaterialSlider({
         </output>
       </div>
       <input
+        ref={input}
         className={s.range}
         id={id}
         type="range"
@@ -97,7 +105,15 @@ export function MaterialSlider({
         min={min}
         max={max}
         step={step}
-        onChange={(e) => onChange(e.target.valueAsNumber)}
+        onChange={(e) => {
+          const next = e.target.valueAsNumber;
+          // fast drags stretch the thumb along the track, then it springs back
+          const kick = Math.min(Math.abs(next - last.current) / span, 0.2) * 90;
+          last.current = next;
+          stretch.jump(Math.min(14, stretch.value() + kick));
+          stretch.set(0);
+          onChange(next);
+        }}
       />
     </div>
   );
@@ -116,6 +132,20 @@ export function QuantityStepper({
   max?: number;
 }) {
   const id = useId();
+  const out = useRef<HTMLOutputElement>(null);
+  const prev = useRef(value);
+  const pop = useSpring(0, (x) => {
+    const el = out.current;
+    if (!el) return;
+    el.style.transform = `translateY(${x * 9}px) scale(${1 + Math.abs(x) * 0.18})`;
+  }, { stiffness: 420, damping: 15 });
+  useEffect(() => {
+    if (prev.current === value) return;
+    // number drops in from the direction of change and settles with overshoot
+    pop.jump(prev.current < value ? -1 : 1);
+    prev.current = value;
+    pop.set(0);
+  }, [value, pop]);
   return (
     <div className={s.field}>
       <label htmlFor={id}>{label}</label>
@@ -128,7 +158,7 @@ export function QuantityStepper({
         >
           −
         </button>
-        <output id={id} aria-live="polite">
+        <output id={id} ref={out} aria-live="polite">
           {value}
         </output>
         <button
