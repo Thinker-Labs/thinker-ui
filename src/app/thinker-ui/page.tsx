@@ -7,6 +7,7 @@ import LivingSections from './LivingSections';
 import PropPlayground from './PropPlayground';
 import SourceBreadth from './SourceBreadth';
 import HeroProof from './HeroProof';
+import McpSection from './McpSection';
 import DotField from './DotField';
 import styles from './page.module.css';
 
@@ -48,6 +49,7 @@ export default function ThinkerUIPage() {
 
       <PropPlayground />
       <SourceBreadth />
+      <McpSection />
       <LivingSections />
 
       <footer className={styles.footer}>
