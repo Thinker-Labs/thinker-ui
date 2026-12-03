@@ -4,18 +4,33 @@
   "description": "MCP server for Thinker UI: browse, search and copy the component source, props and theme tokens from AI coding tools.",
   "type": "module",
   "license": "MIT",
-  "bin": { "thinker-ui-mcp": "src/server.mjs" },
-  "files": ["src", "registry.json", "README.md"],
+  "bin": {
+    "thinker-ui-mcp": "src/server.mjs"
+  },
+  "files": [
+    "src",
+    "registry.json",
+    "README.md"
+  ],
   "scripts": {
     "build": "node scripts/build-registry.mjs",
     "check": "node scripts/build-registry.mjs --check",
     "test": "node scripts/smoke-test.mjs",
-    "prepublishOnly": "node scripts/build-registry.mjs && node scripts/smoke-test.mjs"
+    "prepublishOnly": "node scripts/build-registry.mjs && node scripts/smoke-test.mjs",
+    "pack:release": "node scripts/build-registry.mjs && npm pack --pack-destination dist && mv dist/thinker-ui-mcp-*.tgz dist/thinker-ui-mcp.tgz"
   },
-  "engines": { "node": ">=18" },
+  "engines": {
+    "node": ">=18"
+  },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.12.0",
     "zod": "^3.23.8"
   },
-  "keywords": ["mcp", "model-context-protocol", "thinker-ui", "react", "components"]
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "thinker-ui",
+    "react",
+    "components"
+  ]
 }
