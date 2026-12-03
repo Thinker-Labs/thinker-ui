@@ -8,3 +8,9 @@
 .proof::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;background:radial-gradient(150% 130% at 22% -30%,rgb(255 255 255 / .14),transparent 46%)}
 html[data-thinker-theme=light] .proof::before{background:radial-gradient(150% 130% at 22% -30%,rgb(255 255 255 / .5),transparent 46%)}
 .proof>*{position:relative;z-index:1}
+
+/* Grabbable character */
+.pet{position:relative;z-index:2}
+.grab{line-height:0;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;will-change:transform;-webkit-tap-highlight-color:transparent}
+.grab[data-grabbing]{cursor:grabbing;filter:drop-shadow(0 14px 18px rgb(0 0 0 / .35))}
+.proof{z-index:3}
