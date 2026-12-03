@@ -105,3 +105,15 @@ html[data-thinker-theme=light] .header::before{background:radial-gradient(150% 1
 .themeSwitch[aria-checked=true] .themeThumb{transform:none}
 @media(max-width:760px){.header{max-width:calc(100% - 10px)}.brand{padding:0 4px 0 12px;margin-right:38px;font-size:13.5px;gap:6px}.smallBrand{font-size:23px}.nav{gap:3px}.nav a{padding:0 9px;font-size:12px}.soonChip{display:none}.themeSwitch{width:30px;height:30px}}
 @media(max-width:420px){.brand{padding:0 2px 0 10px;margin-right:36px;font-size:13px}.nav a{padding:0 7px;font-size:11.5px}}
+
+/* Soft liquid pass: wider on desktop, rounder, gentler. */
+.header{min-width:min(800px,calc(100% - 16px));justify-content:space-between}
+.header>.lineSvg{filter:drop-shadow(0 14px 22px rgb(0 0 0 / .16)) drop-shadow(0 2px 3px rgb(0 0 0 / .12))}
+.shapePath{stroke:color-mix(in srgb,var(--ui-text) 10%,transparent)}
+.brand{margin-right:72px;padding-left:22px}
+.nav{gap:9px;padding-right:6px}
+.nav a{padding:0 22px}
+.themeSwitch{width:34px;height:34px}
+.labPrefix{display:inline}
+@media(max-width:760px){.header{min-width:0}.brand{margin-right:46px;padding-left:12px}.nav{gap:3px;padding-right:5px}.nav a{padding:0 9px}.themeSwitch{width:30px;height:30px}.labPrefix{display:none}}
+@media(max-width:420px){.brand{margin-right:40px;padding-left:10px}.nav a{padding:0 7px}}

@@ -29,9 +29,9 @@ export default function SiteHeader() {
     if (!h || !br || !p) return;
     const W = h.offsetWidth, H = h.offsetHeight;
     const hw = br.offsetLeft + br.offsetWidth + 6;
-    const bt = 20, r = 26, rb = (H - bt) / 2;
+    const bt = 20, r = 31, rb = (H - bt) / 2;
     p.setAttribute('d',
-      `M${r} 0 H${hw - 6} C${hw + 18} 0 ${hw + 12} ${bt} ${hw + 36} ${bt} H${W - rb} ` +
+      `M${r} 0 H${hw - 14} C${hw + 22} 0 ${hw + 16} ${bt} ${hw + 54} ${bt} H${W - rb} ` +
       `A${rb} ${rb} 0 0 1 ${W - rb} ${H} H${r} A${r} ${r} 0 0 1 0 ${H - r} V${r} A${r} ${r} 0 0 1 ${r} 0Z`);
     h.querySelector('svg')?.setAttribute('viewBox', `0 0 ${W} ${H}`);
   }, []);
@@ -46,7 +46,7 @@ export default function SiteHeader() {
     el.style.opacity = '1';
     el.style.width = `${(tg.w + k * 26).toFixed(1)}px`;
     el.style.transform = `translateX(${(x - k * 13).toFixed(1)}px) scaleY(${(1 - k * 0.1).toFixed(3)})`;
-  }, { stiffness: 340, damping: 19, precision: 0.001 });
+  }, { stiffness: 230, damping: 13, precision: 0.001 });
 
   const measure = useCallback((el: Element | null | undefined) =>
     el instanceof HTMLElement ? { l: el.offsetLeft, w: el.offsetWidth } : null, []);
@@ -171,7 +171,7 @@ export default function SiteHeader() {
           MCP <span className={s.soonChip}>Soon</span>
         </Link>
         <a data-tab className={s.thinkerLabTab} href="/">
-          Labs <span aria-hidden="true">↗</span>
+          <span className={s.labPrefix}>{'Thinker\u00a0'}</span>Lab
         </a>
         <button
           type="button"
