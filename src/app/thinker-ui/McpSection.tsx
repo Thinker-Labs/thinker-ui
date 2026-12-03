@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import CopyCode from './CopyCode';
 import s from './source.module.css';
 
@@ -27,9 +28,9 @@ export default function McpSection() {
           Add Thinker UI to Claude Code, Cursor, VS Code or any MCP client. Your assistant can search the components,
           read their props and copy the source and theme straight into your project. It is read-only and runs on your machine.
         </p>
-        <a className={s.link} href="https://www.npmjs.com/package/thinker-ui-mcp">
-          thinker-ui-mcp on npm <span aria-hidden="true">↗</span>
-        </a>
+        <Link className={s.link} href="/thinker-ui/mcp">
+          Read the MCP docs <span aria-hidden="true">→</span>
+        </Link>
       </div>
       <div className={s.right}>
         <p className={s.total}>Claude Code</p>
