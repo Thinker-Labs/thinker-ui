@@ -1,6 +1,10 @@
-.proof{display:flex;align-items:center;gap:22px;text-align:left;width:580px;max-width:100%;margin:46px auto 0;padding:16px 28px 16px 18px;border-radius:44px;background:var(--tg-fill);-webkit-backdrop-filter:var(--tg-bf);backdrop-filter:var(--tg-bf);box-shadow:var(--tg-rim-shadow);color:var(--ui-text)}
+.proof{position:relative;display:flex;align-items:center;gap:22px;text-align:left;width:580px;max-width:100%;margin:46px auto 0;padding:16px 28px 16px 18px;border-radius:44px;background:var(--tg-fill);-webkit-backdrop-filter:var(--tg-bf);backdrop-filter:var(--tg-bf);box-shadow:var(--tg-rim-shadow);color:var(--ui-text)}
 .pet{flex:none;width:128px;height:128px;line-height:0;display:grid;place-items:center}
 .side{min-width:0;flex:1}
 .label{margin:0 0 12px;font-size:12.5px;font-weight:550;color:var(--ui-muted)}
 .side [role=tabpanel]{font-size:13px;min-height:0;padding:14px 8px 0}
 @media(max-width:520px){.proof{flex-direction:column;gap:6px;padding:16px 18px 20px;margin-top:34px;text-align:center;border-radius:36px}.side{width:100%}.pet{width:112px;height:112px}}
+
+.proof::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;background:radial-gradient(150% 130% at 22% -30%,rgb(255 255 255 / .14),transparent 46%)}
+html[data-thinker-theme=light] .proof::before{background:radial-gradient(150% 130% at 22% -30%,rgb(255 255 255 / .5),transparent 46%)}
+.proof>*{position:relative;z-index:1}
