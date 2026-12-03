@@ -197,9 +197,7 @@ export default function SiteHeader() {
       <nav className={s.nav} aria-label="Thinker UI navigation" ref={navRef} onPointerOver={onTabOver} onPointerLeave={onNavLeave}>
         <span ref={pillRef} className={s.navPill} aria-hidden="true" />
         <Link data-tab className={s.primaryLink} href="/thinker-ui/components" aria-current={onComponents ? 'page' : undefined}>Components</Link>
-        <Link data-tab className={s.soonTab} href="/thinker-ui">
-          MCP <span className={s.soonChip}>Soon</span>
-        </Link>
+        <Link data-tab href="/thinker-ui#mcp">MCP</Link>
         <a data-tab className={s.thinkerLabTab} href="/">
           <span className={s.labPrefix}>{'Thinker\u00a0'}</span>Lab
         </a>
