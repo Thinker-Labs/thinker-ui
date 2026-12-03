@@ -154,3 +154,12 @@ html[data-thinker-theme=light] .rimLo{stop-opacity:.5}
 html[data-thinker-theme=light] .nav a{box-shadow:inset 0 .5px 0 #fff}
 .navPill{background:color-mix(in srgb,var(--ui-text) 16%,transparent);box-shadow:inset 0 .5px 0 rgb(255 255 255 / .22)}
 .themeSwitch{background:color-mix(in srgb,var(--ui-text) 6%,transparent);box-shadow:inset 0 .5px 0 rgb(255 255 255 / .14)}
+
+/* Smaller bar, shallower head curve. */
+.header{height:52px;min-height:52px;min-width:min(680px,calc(100% - 16px))}
+.brand{min-height:36px;font-size:14px;margin-right:48px;padding-left:18px;gap:8px}
+.nav{height:36px;gap:6px}
+.nav a{min-height:28px;padding:0 16px;font-size:13px}
+.navPill{top:4px;height:28px}
+.themeSwitch{width:28px;height:28px}
+@media(max-width:760px){.header{min-width:0;height:48px;min-height:48px}.brand{margin-right:30px;padding-left:10px;font-size:13px}.nav{height:34px;gap:3px}.nav a{min-height:26px;padding:0 8px;font-size:11.5px}.navPill{top:4px;height:26px}.themeSwitch{width:26px;height:26px}}

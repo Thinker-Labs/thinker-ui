@@ -30,9 +30,9 @@ export default function SiteHeader() {
     if (!h || !br || !p) return;
     const W = h.offsetWidth, H = h.offsetHeight;
     const hw = br.offsetLeft + br.offsetWidth + 6;
-    const bt = 20, r = 31, rb = (H - bt) / 2;
+    const bt = 9, r = 24, rb = (H - bt) / 2;
     p.setAttribute('d',
-      `M${r} 0 H${hw - 14} C${hw + 22} 0 ${hw + 16} ${bt} ${hw + 54} ${bt} H${W - rb} ` +
+      `M${r} 0 H${hw - 14} C${hw + 14} 0 ${hw + 10} ${bt} ${hw + 34} ${bt} H${W - rb} ` +
       `A${rb} ${rb} 0 0 1 ${W - rb} ${H} H${r} A${r} ${r} 0 0 1 0 ${H - r} V${r} A${r} ${r} 0 0 1 ${r} 0Z`);
     if (glassRef.current) glassRef.current.style.clipPath = `path('${p.getAttribute('d')}')`;
     const q = (id: string) => h.querySelector(`[data-fx="${id}"]`);
