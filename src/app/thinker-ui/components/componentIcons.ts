@@ -7,7 +7,7 @@ import {
   Zap, ArrowDownToLine, Hash, Repeat2, CircleCheck, TriangleAlert,
   MoveHorizontal, Loader, BadgeCheck, Settings2, ListChecks, Activity, Footprints, Users,
   TrendingUp, AlignHorizontalSpaceAround, ChartPie, Radius, Armchair, Cat,
-  RectangleHorizontal, ListCollapse,
+  RectangleHorizontal, ListCollapse, Fingerprint,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import {
@@ -21,6 +21,7 @@ export const componentIcons: Record<string, LucideIcon> = {
   'settling-text': Type,
   switch: SwitchGlyph,
   buttons: RectangleHorizontal,
+  'hold-confirm': Fingerprint,
   input: TextCursorInput,
   tabs: TabsGlyph,
   dock: DockGlyph,

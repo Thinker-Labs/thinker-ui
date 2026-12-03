@@ -7,6 +7,7 @@ import LivingSections from './LivingSections';
 import PropPlayground from './PropPlayground';
 import SourceBreadth from './SourceBreadth';
 import HeroProof from './HeroProof';
+import DemoStrip from './DemoStrip';
 import DotField from './DotField';
 import styles from './page.module.css';
 
@@ -44,6 +45,7 @@ export default function ThinkerUIPage() {
           </a>
         </div>
         <HeroProof />
+        <DemoStrip />
       </section>
 
       <PropPlayground />
