@@ -176,9 +176,9 @@ export default function SiteHeader() {
           <clipPath id="tnClip"><use href="#tnShape" /></clipPath>
           <linearGradient id="tnBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" className={s.stopA} /><stop offset="1" className={s.stopB} /></linearGradient>
           <linearGradient id="tnRim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" className={s.rimHi} /><stop offset=".45" className={s.rimMid} /><stop offset="1" className={s.rimLo} /></linearGradient>
-          <linearGradient id="tnGloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".34" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient>
-          <linearGradient id="tnSheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#fff" stopOpacity="0" /><stop offset=".5" stopColor="#fff" stopOpacity=".2" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient>
-          <radialGradient id="tnCaustic"><stop offset="0" stopColor="#fff" stopOpacity=".5" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></radialGradient>
+          <linearGradient id="tnGloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".07" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient>
+          <linearGradient id="tnSheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#fff" stopOpacity="0" /><stop offset=".5" stopColor="#fff" stopOpacity=".05" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient>
+          <radialGradient id="tnCaustic"><stop offset="0" stopColor="#fff" stopOpacity=".09" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></radialGradient>
         </defs>
         <use href="#tnShape" className={s.shapeBody} />
         <g clipPath="url(#tnClip)">
