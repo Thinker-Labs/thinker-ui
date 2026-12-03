@@ -28,8 +28,8 @@
   transform: translateY(-1px);
 }
 .button:active:not(:disabled) {
-  transform: scale(0.95);
-  transition-duration: 0.12s;
+  transform: scale(0.94, 0.88);
+  transition-duration: 0.09s;
 }
 .button.graphite {
   color: var(--tg-accent-ink);

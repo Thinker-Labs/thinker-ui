@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useId, useRef, useState } from "react";
 import styles from "./agentic-motion.module.css";
+import { useSpring } from "./useSpring";
 
 function useInView<T extends HTMLElement>() {
   const ref = useRef<T>(null);
@@ -184,14 +185,21 @@ export function SlidingTabs({
   label: string;
 }) {
   const index = Math.max(0, items.indexOf(value));
+  const pill = useRef<HTMLSpanElement>(null);
+  const spring = useSpring(index, (x, v) => {
+    const el = pill.current;
+    if (!el) return;
+    // pill stretches along its travel and squashes a touch, then settles with overshoot
+    const k = Math.min(Math.abs(v) / 14, 1);
+    el.style.transform = `translateX(${x * 100}%) scale(${1 + k * 0.22}, ${1 - k * 0.1})`;
+  }, { stiffness: 340, damping: 21, precision: 0.001 });
+  useEffect(() => { spring.set(index); }, [index, spring]);
   return (
     <span className={styles.sliding} role="group" aria-label={label}>
       <span
+        ref={pill}
         className={styles.slidingPill}
-        style={{
-          width: `${100 / items.length}%`,
-          transform: `translateX(${index * 100}%)`,
-        }}
+        style={{ width: `${100 / items.length}%` }}
         aria-hidden="true"
       />
       {items.map((item) => (

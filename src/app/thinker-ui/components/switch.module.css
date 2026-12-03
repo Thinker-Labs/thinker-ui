@@ -15,7 +15,7 @@
   border: 0;
   border-radius: 999px;
   cursor: pointer;
-  touch-action: manipulation;
+  touch-action: pan-y;
   background: var(--tg-track-well);
   -webkit-backdrop-filter: blur(8px) saturate(var(--tg-sat));
   backdrop-filter: blur(8px) saturate(var(--tg-sat));
@@ -39,18 +39,7 @@
     inset 0 -1px 2px rgb(0 0 0 / 0.08),
     0 1px 2px rgb(0 0 0 / 0.25),
     0 6px 12px -2px rgb(0 0 0 / 0.3);
-  transition:
-    transform 0.55s var(--tg-spring),
-    width 0.3s var(--tg-spring);
-}
-.switch[aria-checked="true"] .thumb {
-  transform: translateX(15px);
-}
-.switch:active .thumb {
-  width: 52px;
-}
-.switch[aria-checked="true"]:active .thumb {
-  transform: translateX(9px);
+  will-change: transform, width;
 }
 .switch:focus-visible {
   outline: 2px solid var(--ui-focus);
@@ -63,8 +52,7 @@
   text-align: center;
 }
 @media (prefers-reduced-motion: reduce) {
-  .switch,
-  .thumb {
+  .switch {
     transition: none;
   }
 }
