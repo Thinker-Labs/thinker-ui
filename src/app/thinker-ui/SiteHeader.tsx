@@ -14,6 +14,7 @@ export default function SiteHeader() {
   const onComponents = path.includes('/components');
   const bar = useRef<HTMLElement>(null);
   const pathRef = useRef<SVGPathElement>(null);
+  const glassRef = useRef<HTMLDivElement>(null);
   const pillRef = useRef<HTMLSpanElement>(null);
   const brandRef = useRef<HTMLAnchorElement>(null);
   const navRef = useRef<HTMLElement>(null);
@@ -33,6 +34,17 @@ export default function SiteHeader() {
     p.setAttribute('d',
       `M${r} 0 H${hw - 14} C${hw + 22} 0 ${hw + 16} ${bt} ${hw + 54} ${bt} H${W - rb} ` +
       `A${rb} ${rb} 0 0 1 ${W - rb} ${H} H${r} A${r} ${r} 0 0 1 0 ${H - r} V${r} A${r} ${r} 0 0 1 ${r} 0Z`);
+    if (glassRef.current) glassRef.current.style.clipPath = `path('${p.getAttribute('d')}')`;
+    const q = (id: string) => h.querySelector(`[data-fx="${id}"]`);
+    q('caustic')?.setAttribute('cx', String(hw + 30));
+    q('caustic')?.setAttribute('cy', String(bt + 2));
+    const sh = q('sheen');
+    if (sh) {
+      sh.setAttribute('height', String(H));
+      sh.querySelector('animate')?.setAttribute('values', `${-W * 0.5};${W}`);
+    }
+    q('gloss')?.setAttribute('width', String(W));
+    q('gloss')?.setAttribute('height', String(H * 0.5));
     h.querySelector('svg')?.setAttribute('viewBox', `0 0 ${W} ${H}`);
   }, []);
 
@@ -157,8 +169,26 @@ export default function SiteHeader() {
 
   return (
     <header ref={bar} className={s.header}>
+      <div ref={glassRef} className={s.glassBody} data-lens data-lens-bend="1.9" data-lens-bevel="30" data-lens-scale="52" data-lens-dispersion="1" aria-hidden="true" />
       <svg className={s.lineSvg} aria-hidden="true" preserveAspectRatio="none">
-        <path ref={pathRef} className={s.shapePath} />
+        <defs>
+          <path ref={pathRef} id="tnShape" />
+          <clipPath id="tnClip"><use href="#tnShape" /></clipPath>
+          <linearGradient id="tnBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" className={s.stopA} /><stop offset="1" className={s.stopB} /></linearGradient>
+          <linearGradient id="tnRim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" className={s.rimHi} /><stop offset=".45" className={s.rimMid} /><stop offset="1" className={s.rimLo} /></linearGradient>
+          <linearGradient id="tnGloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".34" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient>
+          <linearGradient id="tnSheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#fff" stopOpacity="0" /><stop offset=".5" stopColor="#fff" stopOpacity=".2" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient>
+          <radialGradient id="tnCaustic"><stop offset="0" stopColor="#fff" stopOpacity=".5" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></radialGradient>
+        </defs>
+        <use href="#tnShape" className={s.shapeBody} />
+        <g clipPath="url(#tnClip)">
+          <rect data-fx="gloss" x="0" y="0" fill="url(#tnGloss)" />
+          <rect data-fx="sheen" x="0" y="0" width="140" fill="url(#tnSheen)" transform="skewX(-18)">
+            <animate attributeName="x" values="-300;900" dur="6.5s" repeatCount="indefinite" />
+          </rect>
+          <ellipse data-fx="caustic" rx="34" ry="14" fill="url(#tnCaustic)" />
+        </g>
+        <use href="#tnShape" fill="none" stroke="url(#tnRim)" strokeWidth="1.5" className={s.shapeRim} />
       </svg>
       <Link ref={brandRef} className={s.brand} href="/thinker-ui" aria-label="Thinker UI home">
         <BrandMark className={s.smallBrand} />
