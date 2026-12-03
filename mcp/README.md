@@ -46,3 +46,18 @@ npm test        # starts the server over stdio and calls every tool
 Run `npm run build` after changing a component, `catalog.ts` or `props-reference.json`, and commit `registry.json`.
 
 MIT licensed.
+
+## Run straight from GitHub (no npm needed)
+
+```json
+{
+  "mcpServers": {
+    "thinker-ui": {
+      "command": "npx",
+      "args": ["-y", "--package=https://github.com/Thinker-Labs/thinker-ui/raw/main/mcp/dist/thinker-ui-mcp.tgz", "thinker-ui-mcp"]
+    }
+  }
+}
+```
+
+After changing components, run `npm run pack:release` in `mcp/` and commit `dist/thinker-ui-mcp.tgz`.
