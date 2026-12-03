@@ -87,19 +87,21 @@ html[data-thinker-theme=light] .header::before{background:radial-gradient(150% 1
 .soonChip{font-size:9.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;padding:2px 6px;border-radius:999px;background:var(--tg-fill-hi);color:var(--ui-muted);box-shadow:inset 0 0 0 .5px var(--tg-edge)}
 
 
-/* Nav as one thin liquid line: low under the tabs, rising as a bump over one item. */
-.header{width:min(720px,calc(100% - 28px));max-width:none;justify-content:space-between;gap:6px;padding:0 0 0 0;min-height:50px;height:50px;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;align-items:center}
+/* Nav as one filled silhouette: raised head block, S-curve down into a lower band of pill tabs. */
+.header{width:fit-content;max-width:calc(100% - 16px);height:62px;min-height:62px;padding:0;gap:0;justify-content:flex-start;align-items:flex-end;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
 .header::before{display:none}
 .header>*{position:relative;z-index:1}
-.header>.lineSvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
-.linePath{fill:none;stroke:var(--ui-text);stroke-opacity:.62;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--ui-focus) 45%,transparent))}
-.brand{min-height:38px;padding:0 14px;margin-top:2px;font-size:15px}
-.nav{gap:0;margin-top:2px;margin-right:auto}
-.nav a{min-height:38px;padding:0 13px;border-radius:0;background:none!important;box-shadow:none!important}
+.header>.lineSvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0;filter:drop-shadow(0 8px 14px rgb(0 0 0 / .22)) drop-shadow(0 1px 1px rgb(0 0 0 / .2))}
+.shapePath{fill:color-mix(in srgb,var(--ui-bg) 90%,var(--ui-text) 9%);stroke:color-mix(in srgb,var(--ui-text) 16%,transparent);stroke-width:1}
+.brand{align-self:center;min-height:44px;padding:0 6px 0 18px;margin-right:42px;font-size:15px;gap:9px}
+.nav{align-self:flex-end;height:42px;gap:5px;padding:0 5px 0 0;margin:0}
+.nav a{min-height:32px;padding:0 13px;border-radius:999px;background:color-mix(in srgb,var(--ui-text) 6%,transparent);box-shadow:none}
 .nav a:hover,.nav a[aria-current="page"]{color:var(--ui-text)}
-.themeSwitch{width:34px;height:34px;padding:0;margin:2px 0 6px;justify-content:center;border-radius:50%;background:var(--tg-fill-hi);box-shadow:inset 0 0 0 1.6px color-mix(in srgb,var(--ui-text) 62%,transparent)}
+.nav a.primaryLink{color:color-mix(in srgb,var(--ui-text) 76%,transparent)}
+.nav a.primaryLink:hover,.nav a.primaryLink[aria-current="page"]{color:var(--ui-text)}
+.navPill{top:5px;height:32px;background:color-mix(in srgb,var(--ui-text) 18%,transparent)}
+.themeSwitch{width:32px;height:32px;padding:0;margin:0 0 0 2px;justify-content:center;border-radius:50%;background:color-mix(in srgb,var(--ui-text) 6%,transparent);box-shadow:none;align-self:center}
 .themeSwitch .themeThumb{width:100%;height:100%;background:transparent;box-shadow:none;transition:none}
 .themeSwitch[aria-checked=true] .themeThumb{transform:none}
-@media(max-width:760px){.header{width:calc(100% - 18px);height:46px;min-height:46px}.brand{padding:0 8px;font-size:13.5px;gap:7px}.smallBrand{font-size:24px}.nav a{padding:0 8px;font-size:12px}.soonChip{display:none}.themeSwitch{width:30px;height:30px}}
-@media(max-width:420px){.brand{padding:0 6px;gap:5px;font-size:13px}.smallBrand{font-size:22px}.nav a{padding:0 6px;font-size:11.5px}}
-.nav a.primaryLink{color:color-mix(in srgb,var(--ui-text) 76%,transparent)}.nav a.primaryLink:hover,.nav a.primaryLink[aria-current="page"]{color:var(--ui-text)}
+@media(max-width:760px){.header{max-width:calc(100% - 10px)}.brand{padding:0 4px 0 12px;margin-right:38px;font-size:13.5px;gap:6px}.smallBrand{font-size:23px}.nav{gap:3px}.nav a{padding:0 9px;font-size:12px}.soonChip{display:none}.themeSwitch{width:30px;height:30px}}
+@media(max-width:420px){.brand{padding:0 2px 0 10px;margin-right:36px;font-size:13px}.nav a{padding:0 7px;font-size:11.5px}}

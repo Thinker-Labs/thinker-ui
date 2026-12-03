@@ -14,80 +14,64 @@ export default function SiteHeader() {
   const onComponents = path.includes('/components');
   const bar = useRef<HTMLElement>(null);
   const pathRef = useRef<SVGPathElement>(null);
+  const pillRef = useRef<HTMLSpanElement>(null);
   const brandRef = useRef<HTMLAnchorElement>(null);
-  const endRef = useRef<HTMLDivElement>(null);
-  const geo = useRef({ l: 0, w: 0, W: 0, end: 0, top: 3, base: 46 });
-  const aimed = useRef({ l: 0, w: 0 });
+  const navRef = useRef<HTMLElement>(null);
+  const target = useRef<{ l: number; w: number } | null>(null);
   const started = useRef(false);
 
-  // The nav is one thin line. It runs low under the tabs and rises as a liquid
-  // bump over one item (the brand at rest). Position and width are two springs,
-  // so the bump stretches and wobbles as it glides to whatever you hover.
-  const draw = useCallback((v: number) => {
+  // One filled silhouette: a raised head block over the brand whose right edge
+  // swoops in an S-curve down into a lower band that holds the tabs and toggle.
+  const shape = useCallback(() => {
+    const h = bar.current;
+    const br = brandRef.current;
     const p = pathRef.current;
-    const g = geo.current;
-    if (!p || !g.W) return;
-    const k = Math.min(Math.abs(v) / 120, 1);
-    const pad = 12 + k * 10;
-    const x0 = g.l - pad;
-    const x1 = g.l + g.w + pad;
-    const top = g.top + k * 6;
-    const B = g.base;
-    const sh = 26;
-    const d =
-      `M0 ${B} H${(x0 - sh).toFixed(1)} ` +
-      `C${(x0 - sh * 0.35).toFixed(1)} ${B} ${(x0 - sh * 0.45).toFixed(1)} ${top.toFixed(1)} ${(x0 + 8).toFixed(1)} ${top.toFixed(1)} ` +
-      `H${(x1 - 8).toFixed(1)} ` +
-      `C${(x1 + sh * 0.45).toFixed(1)} ${top.toFixed(1)} ${(x1 + sh * 0.35).toFixed(1)} ${B} ${(x1 + sh).toFixed(1)} ${B} ` +
-      `H${g.end.toFixed(1)}`;
-    p.setAttribute('d', d);
-  }, []);
-  const posSpring = useSpring(0, (x, v) => { geo.current.l = x; draw(v); }, { stiffness: 260, damping: 15, precision: 0.01 });
-  const widSpring = useSpring(0, (x) => { geo.current.w = x; draw(0); }, { stiffness: 300, damping: 17, precision: 0.01 });
-
-  const measure = useCallback((el: Element | null | undefined) => {
-    const h = bar.current;
-    if (!h || !(el instanceof HTMLElement)) return null;
-    const hr = h.getBoundingClientRect();
-    const r = el.getBoundingClientRect();
-    return { l: r.left - hr.left, w: r.width };
+    if (!h || !br || !p) return;
+    const W = h.offsetWidth, H = h.offsetHeight;
+    const hw = br.offsetLeft + br.offsetWidth + 6;
+    const bt = 20, r = 26, rb = (H - bt) / 2;
+    p.setAttribute('d',
+      `M${r} 0 H${hw - 6} C${hw + 18} 0 ${hw + 12} ${bt} ${hw + 36} ${bt} H${W - rb} ` +
+      `A${rb} ${rb} 0 0 1 ${W - rb} ${H} H${r} A${r} ${r} 0 0 1 0 ${H - r} V${r} A${r} ${r} 0 0 1 ${r} 0Z`);
+    h.querySelector('svg')?.setAttribute('viewBox', `0 0 ${W} ${H}`);
   }, []);
 
-  const refit = useCallback(() => {
-    const h = bar.current;
-    const e = endRef.current;
-    if (!h || !e) return;
-    const hr = h.getBoundingClientRect();
-    geo.current.W = hr.width;
-    geo.current.base = hr.height - 4;
-    geo.current.end = e.getBoundingClientRect().left - hr.left - 2;
-    const svg = h.querySelector('svg');
-    if (svg) svg.setAttribute('viewBox', `0 0 ${hr.width} ${hr.height}`);
-  }, []);
+  // Liquid tab indicator: glides between tabs, stretching along its travel.
+  const glide = useSpring(0, (x, v) => {
+    const el = pillRef.current;
+    if (!el) return;
+    const tg = target.current;
+    if (!tg) { el.style.opacity = '0'; return; }
+    const k = Math.min(Math.abs(v) / 90, 1);
+    el.style.opacity = '1';
+    el.style.width = `${(tg.w + k * 26).toFixed(1)}px`;
+    el.style.transform = `translateX(${(x - k * 13).toFixed(1)}px) scaleY(${(1 - k * 0.1).toFixed(3)})`;
+  }, { stiffness: 340, damping: 19, precision: 0.001 });
 
-  const aim = useCallback((t: { l: number; w: number } | null, snap: boolean) => {
-    if (!t) return;
-    aimed.current = t;
-    if (snap || !started.current) { posSpring.jump(t.l); widSpring.jump(t.w); started.current = true; }
-    else { posSpring.set(t.l); widSpring.set(t.w); }
-  }, [posSpring, widSpring]);
-
-  const home = useCallback(() => measure(brandRef.current), [measure]);
-
+  const measure = useCallback((el: Element | null | undefined) =>
+    el instanceof HTMLElement ? { l: el.offsetLeft, w: el.offsetWidth } : null, []);
+  const activeTab = useCallback(
+    () => navRef.current?.querySelector('[data-tab][aria-current="page"]') ?? null, []);
+  const aim = useCallback((tg: { l: number; w: number } | null, snap: boolean) => {
+    target.current = tg;
+    if (!tg) { if (pillRef.current) pillRef.current.style.opacity = '0'; started.current = false; return; }
+    if (snap || !started.current) { glide.jump(tg.l); started.current = true; }
+    else glide.set(tg.l);
+  }, [glide]);
   const onTabOver = useCallback((e: React.PointerEvent) => {
-    const t = (e.target as HTMLElement).closest('[data-tab]');
-    if (t) aim(measure(t), false);
+    const el = (e.target as HTMLElement).closest('[data-tab]');
+    if (el) aim(measure(el), false);
   }, [aim, measure]);
-  const onLeave = useCallback(() => aim(home(), false), [aim, home]);
+  const onNavLeave = useCallback(() => aim(measure(activeTab()), false), [aim, measure, activeTab]);
 
   useEffect(() => {
-    const fit = () => { refit(); aim(home(), true); };
+    const fit = () => { shape(); aim(measure(activeTab()), true); };
     fit();
     const ro = new ResizeObserver(fit);
     if (bar.current) ro.observe(bar.current);
     document.fonts?.ready.then(fit);
     return () => ro.disconnect();
-  }, [refit, aim, home]);
+  }, [shape, aim, measure, activeTab, onComponents]);
 
   // Draggable pill: grab the bar's own background (never its links or the theme
   // switch), drag it around with rubber-band resistance, and on release it
@@ -172,15 +156,16 @@ export default function SiteHeader() {
   }, []);
 
   return (
-    <header ref={bar} className={s.header} onPointerLeave={onLeave}>
+    <header ref={bar} className={s.header}>
       <svg className={s.lineSvg} aria-hidden="true" preserveAspectRatio="none">
-        <path ref={pathRef} className={s.linePath} />
+        <path ref={pathRef} className={s.shapePath} />
       </svg>
-      <Link ref={brandRef} data-tab className={s.brand} href="/thinker-ui" aria-label="Thinker UI home" onPointerOver={onTabOver}>
+      <Link ref={brandRef} className={s.brand} href="/thinker-ui" aria-label="Thinker UI home">
         <BrandMark className={s.smallBrand} />
         <span className={s.brandWord}>Thinker UI</span>
       </Link>
-      <nav className={s.nav} aria-label="Thinker UI navigation" onPointerOver={onTabOver}>
+      <nav className={s.nav} aria-label="Thinker UI navigation" ref={navRef} onPointerOver={onTabOver} onPointerLeave={onNavLeave}>
+        <span ref={pillRef} className={s.navPill} aria-hidden="true" />
         <Link data-tab className={s.primaryLink} href="/thinker-ui/components" aria-current={onComponents ? 'page' : undefined}>Components</Link>
         <Link data-tab className={s.soonTab} href="/thinker-ui">
           MCP <span className={s.soonChip}>Soon</span>
@@ -188,8 +173,6 @@ export default function SiteHeader() {
         <a data-tab className={s.thinkerLabTab} href="/">
           Labs <span aria-hidden="true">↗</span>
         </a>
-      </nav>
-      <div className={s.headerEnd} ref={endRef}>
         <button
           type="button"
           role="switch"
@@ -200,7 +183,7 @@ export default function SiteHeader() {
         >
           <span className={s.themeThumb}>{light ? <Sun size={15} aria-hidden="true" /> : <Moon size={15} aria-hidden="true" />}</span>
         </button>
-      </div>
+      </nav>
     </header>
   );
 }
