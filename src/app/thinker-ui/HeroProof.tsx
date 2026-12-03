@@ -13,7 +13,7 @@ const lines: Record<string, string> = { idle: 'Waiting for input.', working: 'Ru
 export default function HeroProof() {
   const [state, setState] = useState<'idle' | 'working' | 'done'>('idle');
   return (
-    <div className={s.proof}>
+    <div className={s.proof} data-lens data-lens-bend="1.3" data-lens-bevel="24" data-lens-scale="32" data-glass>
       <div className={s.pet}><ThinkerAvatar definition={fox} state={state as ThinkerAvatarState} color="#b9ae97" size={120} /></div>
       <div className={s.side}>
         <p className={s.label}>Pick a state. The character answers.</p>
