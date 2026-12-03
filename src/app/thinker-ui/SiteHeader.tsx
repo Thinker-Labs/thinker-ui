@@ -2,9 +2,10 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Moon, Sun } from 'lucide-react';
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import { BrandMark } from './BrandMark';
 import { useThinkerTheme } from './ThemeControls';
+import { useSpring } from './components/useSpring';
 import s from './page.module.css';
 
 export default function SiteHeader() {
@@ -12,6 +13,56 @@ export default function SiteHeader() {
   const path = usePathname() ?? '';
   const onComponents = path.includes('/components');
   const bar = useRef<HTMLElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const pillRef = useRef<HTMLSpanElement>(null);
+  const target = useRef<{ l: number; w: number } | null>(null);
+  const started = useRef(false);
+
+  // Liquid tab indicator: a glass blob that glides between tabs, stretching
+  // along its travel and squashing a touch, then settling with overshoot.
+  const glide = useSpring(0, (x, v) => {
+    const el = pillRef.current;
+    if (!el) return;
+    const t = target.current;
+    if (!t) { el.style.opacity = '0'; return; }
+    const k = Math.min(Math.abs(v) / 90, 1);
+    el.style.opacity = '1';
+    el.style.width = `${(t.w + k * 30).toFixed(1)}px`;
+    el.style.transform = `translateX(${(x - k * 15).toFixed(1)}px) scaleY(${(1 - k * 0.1).toFixed(3)})`;
+  }, { stiffness: 340, damping: 19, precision: 0.001 });
+
+  const measure = useCallback((el: Element | null | undefined) =>
+    el instanceof HTMLElement ? { l: el.offsetLeft, w: el.offsetWidth } : null, []);
+
+  const activeTab = useCallback(
+    () => navRef.current?.querySelector('[data-tab][aria-current="page"]') ?? null,
+    [],
+  );
+
+  const aim = useCallback((t: { l: number; w: number } | null, snap: boolean) => {
+    target.current = t;
+    if (!t) { if (pillRef.current) pillRef.current.style.opacity = '0'; started.current = false; return; }
+    if (snap || !started.current) { glide.jump(t.l); started.current = true; }
+    else glide.set(t.l);
+  }, [glide]);
+
+  const onTabOver = useCallback((e: React.PointerEvent) => {
+    const t = (e.target as HTMLElement).closest('[data-tab]');
+    if (!t) return;
+    aim(measure(t), false);
+  }, [aim, measure]);
+
+  const onNavLeave = useCallback(() => {
+    aim(measure(activeTab()), false);
+  }, [aim, measure, activeTab]);
+
+  // Rest on the active tab; hidden on pages with no active tab. Re-snap on resize.
+  useEffect(() => {
+    aim(measure(activeTab()), true);
+    const onResize = () => aim(measure(navRef.current?.querySelector('[data-tab][data-hover]') ?? activeTab()), true);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, [aim, measure, activeTab, onComponents]);
 
   // Draggable pill: grab the bar's own background (never its links or the theme
   // switch), drag it around with rubber-band resistance, and on release it
@@ -100,21 +151,24 @@ export default function SiteHeader() {
       ref={bar}
       className={s.header}
       data-lens
-      data-lens-bend="1.5"
-      data-lens-bevel="26"
-      data-lens-scale="40"
-      data-lens-dispersion="0.85"
+      data-lens-bend="1.9"
+      data-lens-bevel="30"
+      data-lens-scale="52"
+      data-lens-dispersion="1"
       data-glass
     >
       <Link className={s.brand} href="/thinker-ui" aria-label="Thinker UI home">
         <BrandMark className={s.smallBrand} />
         Thinker UI
       </Link>
-      <nav className={s.nav} aria-label="Thinker UI navigation">
-        <a href="#overview" aria-current={!onComponents ? 'page' : undefined}>Overview</a>
-        <Link className={s.primaryLink} href="/thinker-ui/components" aria-current={onComponents ? 'page' : undefined}>Components</Link>
-        <a href="/">
-          Thinker <span aria-hidden="true">↗</span>
+      <nav className={s.nav} aria-label="Thinker UI navigation" ref={navRef} onPointerOver={onTabOver} onPointerLeave={onNavLeave}>
+        <span ref={pillRef} className={s.navPill} aria-hidden="true" />
+        <Link data-tab className={s.primaryLink} href="/thinker-ui/components" aria-current={onComponents ? 'page' : undefined}>Components</Link>
+        <Link data-tab className={s.soonTab} href="/thinker-ui">
+          MCP <span className={s.soonChip}>Soon</span>
+        </Link>
+        <a data-tab className={s.thinkerLabTab} href="/">
+          Thinker Lab <span aria-hidden="true">↗</span>
         </a>
       </nav>
       <div className={s.headerEnd}>
