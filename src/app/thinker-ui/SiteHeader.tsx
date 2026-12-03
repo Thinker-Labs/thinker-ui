@@ -157,7 +157,7 @@ export default function SiteHeader() {
       data-lens-dispersion="1"
       data-glass
     >
-      <Link className={s.brand} href="/thinker-ui" aria-label="Thinker UI home">
+      <Link className={`${s.brand} ${s.brandBulge}`} href="/thinker-ui" aria-label="Thinker UI home">
         <BrandMark className={s.smallBrand} />
         Thinker UI
       </Link>
@@ -168,7 +168,7 @@ export default function SiteHeader() {
           MCP <span className={s.soonChip}>Soon</span>
         </Link>
         <a data-tab className={s.thinkerLabTab} href="/">
-          Thinker Lab <span aria-hidden="true">↗</span>
+          Labs <span aria-hidden="true">↗</span>
         </a>
       </nav>
       <div className={s.headerEnd}>
