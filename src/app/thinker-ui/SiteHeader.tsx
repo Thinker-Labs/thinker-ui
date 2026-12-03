@@ -13,56 +13,77 @@ export default function SiteHeader() {
   const path = usePathname() ?? '';
   const onComponents = path.includes('/components');
   const bar = useRef<HTMLElement>(null);
-  const navRef = useRef<HTMLElement>(null);
+  const pathRef = useRef<SVGPathElement>(null);
+  const glassRef = useRef<HTMLDivElement>(null);
   const pillRef = useRef<HTMLSpanElement>(null);
+  const brandRef = useRef<HTMLAnchorElement>(null);
+  const navRef = useRef<HTMLElement>(null);
   const target = useRef<{ l: number; w: number } | null>(null);
   const started = useRef(false);
 
-  // Liquid tab indicator: a glass blob that glides between tabs, stretching
-  // along its travel and squashing a touch, then settling with overshoot.
+  // One filled silhouette: a raised head block over the brand whose right edge
+  // swoops in an S-curve down into a lower band that holds the tabs and toggle.
+  const shape = useCallback(() => {
+    const h = bar.current;
+    const br = brandRef.current;
+    const p = pathRef.current;
+    if (!h || !br || !p) return;
+    const W = h.offsetWidth, H = h.offsetHeight;
+    const hw = br.offsetLeft + br.offsetWidth + 6;
+    const bt = 9, r = 24, rb = (H - bt) / 2;
+    p.setAttribute('d',
+      `M${r} 0 H${hw - 14} C${hw + 14} 0 ${hw + 10} ${bt} ${hw + 34} ${bt} H${W - rb} ` +
+      `A${rb} ${rb} 0 0 1 ${W - rb} ${H} H${r} A${r} ${r} 0 0 1 0 ${H - r} V${r} A${r} ${r} 0 0 1 ${r} 0Z`);
+    if (glassRef.current) glassRef.current.style.clipPath = `path('${p.getAttribute('d')}')`;
+    const q = (id: string) => h.querySelector(`[data-fx="${id}"]`);
+    q('caustic')?.setAttribute('cx', String(hw + 30));
+    q('caustic')?.setAttribute('cy', String(bt + 2));
+    const sh = q('sheen');
+    if (sh) {
+      sh.setAttribute('height', String(H));
+      sh.querySelector('animate')?.setAttribute('values', `${-W * 0.5};${W}`);
+    }
+    q('gloss')?.setAttribute('width', String(W));
+    q('gloss')?.setAttribute('height', String(H * 0.5));
+    h.querySelector('svg')?.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  }, []);
+
+  // Liquid tab indicator: glides between tabs, stretching along its travel.
   const glide = useSpring(0, (x, v) => {
     const el = pillRef.current;
     if (!el) return;
-    const t = target.current;
-    if (!t) { el.style.opacity = '0'; return; }
+    const tg = target.current;
+    if (!tg) { el.style.opacity = '0'; return; }
     const k = Math.min(Math.abs(v) / 90, 1);
     el.style.opacity = '1';
-    el.style.width = `${(t.w + k * 30).toFixed(1)}px`;
-    el.style.transform = `translateX(${(x - k * 15).toFixed(1)}px) scaleY(${(1 - k * 0.1).toFixed(3)})`;
-  }, { stiffness: 340, damping: 19, precision: 0.001 });
+    el.style.width = `${(tg.w + k * 26).toFixed(1)}px`;
+    el.style.transform = `translateX(${(x - k * 13).toFixed(1)}px) scaleY(${(1 - k * 0.1).toFixed(3)})`;
+  }, { stiffness: 230, damping: 13, precision: 0.001 });
 
   const measure = useCallback((el: Element | null | undefined) =>
     el instanceof HTMLElement ? { l: el.offsetLeft, w: el.offsetWidth } : null, []);
-
   const activeTab = useCallback(
-    () => navRef.current?.querySelector('[data-tab][aria-current="page"]') ?? null,
-    [],
-  );
-
-  const aim = useCallback((t: { l: number; w: number } | null, snap: boolean) => {
-    target.current = t;
-    if (!t) { if (pillRef.current) pillRef.current.style.opacity = '0'; started.current = false; return; }
-    if (snap || !started.current) { glide.jump(t.l); started.current = true; }
-    else glide.set(t.l);
+    () => navRef.current?.querySelector('[data-tab][aria-current="page"]') ?? null, []);
+  const aim = useCallback((tg: { l: number; w: number } | null, snap: boolean) => {
+    target.current = tg;
+    if (!tg) { if (pillRef.current) pillRef.current.style.opacity = '0'; started.current = false; return; }
+    if (snap || !started.current) { glide.jump(tg.l); started.current = true; }
+    else glide.set(tg.l);
   }, [glide]);
-
   const onTabOver = useCallback((e: React.PointerEvent) => {
-    const t = (e.target as HTMLElement).closest('[data-tab]');
-    if (!t) return;
-    aim(measure(t), false);
+    const el = (e.target as HTMLElement).closest('[data-tab]');
+    if (el) aim(measure(el), false);
   }, [aim, measure]);
+  const onNavLeave = useCallback(() => aim(measure(activeTab()), false), [aim, measure, activeTab]);
 
-  const onNavLeave = useCallback(() => {
-    aim(measure(activeTab()), false);
-  }, [aim, measure, activeTab]);
-
-  // Rest on the active tab; hidden on pages with no active tab. Re-snap on resize.
   useEffect(() => {
-    aim(measure(activeTab()), true);
-    const onResize = () => aim(measure(navRef.current?.querySelector('[data-tab][data-hover]') ?? activeTab()), true);
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
-  }, [aim, measure, activeTab, onComponents]);
+    const fit = () => { shape(); aim(measure(activeTab()), true); };
+    fit();
+    const ro = new ResizeObserver(fit);
+    if (bar.current) ro.observe(bar.current);
+    document.fonts?.ready.then(fit);
+    return () => ro.disconnect();
+  }, [shape, aim, measure, activeTab, onComponents]);
 
   // Draggable pill: grab the bar's own background (never its links or the theme
   // switch), drag it around with rubber-band resistance, and on release it
@@ -147,19 +168,31 @@ export default function SiteHeader() {
   }, []);
 
   return (
-    <header
-      ref={bar}
-      className={s.header}
-      data-lens
-      data-lens-bend="1.9"
-      data-lens-bevel="30"
-      data-lens-scale="52"
-      data-lens-dispersion="1"
-      data-glass
-    >
-      <Link className={s.brand} href="/thinker-ui" aria-label="Thinker UI home">
+    <header ref={bar} className={s.header}>
+      <div ref={glassRef} className={s.glassBody} data-lens data-lens-bend="1.9" data-lens-bevel="30" data-lens-scale="52" data-lens-dispersion="1" aria-hidden="true" />
+      <svg className={s.lineSvg} aria-hidden="true" preserveAspectRatio="none">
+        <defs>
+          <path ref={pathRef} id="tnShape" />
+          <clipPath id="tnClip"><use href="#tnShape" /></clipPath>
+          <linearGradient id="tnBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" className={s.stopA} /><stop offset="1" className={s.stopB} /></linearGradient>
+          <linearGradient id="tnRim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" className={s.rimHi} /><stop offset=".45" className={s.rimMid} /><stop offset="1" className={s.rimLo} /></linearGradient>
+          <linearGradient id="tnGloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".07" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient>
+          <linearGradient id="tnSheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#fff" stopOpacity="0" /><stop offset=".5" stopColor="#fff" stopOpacity=".05" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient>
+          <radialGradient id="tnCaustic"><stop offset="0" stopColor="#fff" stopOpacity=".09" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></radialGradient>
+        </defs>
+        <use href="#tnShape" className={s.shapeBody} />
+        <g clipPath="url(#tnClip)">
+          <rect data-fx="gloss" x="0" y="0" fill="url(#tnGloss)" />
+          <rect data-fx="sheen" x="0" y="0" width="140" fill="url(#tnSheen)" transform="skewX(-18)">
+            <animate attributeName="x" values="-300;900" dur="6.5s" repeatCount="indefinite" />
+          </rect>
+          <ellipse data-fx="caustic" rx="34" ry="14" fill="url(#tnCaustic)" />
+        </g>
+        <use href="#tnShape" fill="none" stroke="url(#tnRim)" strokeWidth="1.5" className={s.shapeRim} />
+      </svg>
+      <Link ref={brandRef} className={s.brand} href="/thinker-ui" aria-label="Thinker UI home">
         <BrandMark className={s.smallBrand} />
-        Thinker UI
+        <span className={s.brandWord}>Thinker UI</span>
       </Link>
       <nav className={s.nav} aria-label="Thinker UI navigation" ref={navRef} onPointerOver={onTabOver} onPointerLeave={onNavLeave}>
         <span ref={pillRef} className={s.navPill} aria-hidden="true" />
@@ -168,10 +201,8 @@ export default function SiteHeader() {
           MCP <span className={s.soonChip}>Soon</span>
         </Link>
         <a data-tab className={s.thinkerLabTab} href="/">
-          Thinker Lab <span aria-hidden="true">↗</span>
+          <span className={s.labPrefix}>{'Thinker\u00a0'}</span>Lab
         </a>
-      </nav>
-      <div className={s.headerEnd}>
         <button
           type="button"
           role="switch"
@@ -182,7 +213,7 @@ export default function SiteHeader() {
         >
           <span className={s.themeThumb}>{light ? <Sun size={15} aria-hidden="true" /> : <Moon size={15} aria-hidden="true" />}</span>
         </button>
-      </div>
+      </nav>
     </header>
   );
 }
