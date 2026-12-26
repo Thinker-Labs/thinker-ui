@@ -1,0 +1,44 @@
+.section{max-width:1260px;margin:0 auto;padding:clamp(36px,5vw,70px) 22px;color:var(--ui-text)}
+.head{max-width:640px;margin:0 auto clamp(24px,3vw,38px);text-align:center}
+.eyebrow{margin:0 0 16px;font-size:12px;font-weight:550;letter-spacing:.04em;color:var(--ui-muted)}
+.head h2{margin:0;font-family:var(--font-thinker-headline),var(--font-geist),sans-serif;font-weight:500;font-size:clamp(34px,4.2vw,58px);line-height:1.02;letter-spacing:-.055em}
+.head h2 span{color:color-mix(in srgb,var(--ui-text) 60%,transparent)}
+.lede{margin:18px auto 0;font-size:14.5px;line-height:1.7;color:var(--ui-muted);max-width:520px}
+
+.frame{position:relative;border-radius:44px;padding:12px;background:var(--tg-fill);-webkit-backdrop-filter:var(--tg-bf);backdrop-filter:var(--tg-bf);box-shadow:var(--tg-rim-shadow)}
+.chrome{display:flex;align-items:center;gap:18px;padding:10px 16px 14px;flex-wrap:wrap}
+.app{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;white-space:nowrap}
+.app>span{font-size:22px;--brand-ink:var(--ui-text)}
+.crumb{font-size:12px;color:var(--ui-muted);white-space:nowrap}
+.chromeRight{display:flex;align-items:center;gap:10px;margin-left:auto;flex-wrap:wrap}
+.themeButton{min-height:34px;padding:0 14px;border:0;border-radius:999px;background:var(--tg-fill-hi);color:var(--ui-text);font:600 11.5px/1 var(--font-geist),sans-serif;cursor:pointer;box-shadow:var(--tg-rim-shadow-sm)}
+.themeButton:focus-visible,.pin:focus-visible{outline:2px solid var(--ui-focus);outline-offset:3px}
+.body{display:grid;grid-template-columns:88px minmax(0,1.35fr) minmax(0,1fr);gap:14px;padding:0 4px}
+.rail{display:flex;justify-content:center;padding:18px 0;border-radius:32px;background:var(--tg-well);box-shadow:inset 0 0 0 .5px var(--tg-edge)}
+.main{display:flex;flex-direction:column;gap:14px;overflow:hidden;padding:20px;border-radius:32px;background:var(--tg-well);box-shadow:inset 0 0 0 .5px var(--tg-edge);min-width:0}
+.mainTop{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.mainTop h3{margin:0;font-size:17px;font-weight:600;letter-spacing:-.4px}
+.side{display:flex;flex-direction:column;gap:14px;padding:20px;border-radius:32px;background:var(--tg-well);box-shadow:inset 0 0 0 .5px var(--tg-edge);min-width:0}
+
+/* Pins: quiet until you go near the screen, always visible on touch. */
+.pin{position:absolute;display:inline-flex;align-items:center;gap:8px;transform:translate(-50%,-50%);text-decoration:none;color:inherit;opacity:0;transition:opacity .3s var(--tg-ease),transform .4s var(--tg-spring);z-index:3}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--tg-accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--tg-accent) 22%,transparent)}
+.tag{font:600 11px/1 var(--font-geist-mono),monospace;padding:7px 10px;border-radius:999px;background:var(--tg-fill-strong);box-shadow:var(--tg-rim-shadow-sm);white-space:nowrap;color:var(--ui-text)}
+.frame:hover .pin,.frame:focus-within .pin{opacity:1}
+.pin:hover{transform:translate(-50%,-50%) scale(1.04)}
+
+@media(hover:none){.pin{opacity:1}.dot{width:9px;height:9px}}
+@media(max-width:1000px){
+  .body{grid-template-columns:1fr}
+  .rail{display:none}
+  .frame{border-radius:34px;padding:10px}
+  .chrome{gap:10px}
+  .chromeRight{margin-left:0;width:100%}
+}
+@media(max-width:640px){
+  .section{padding-left:16px;padding-right:16px}
+  .head h2{font-size:clamp(32px,9vw,44px)}
+  .main,.side{padding:16px;border-radius:26px}
+  .pin{transform:translate(-50%,-50%) scale(.9)}
+}
+@media(prefers-reduced-motion:reduce){.pin{transition:none}}

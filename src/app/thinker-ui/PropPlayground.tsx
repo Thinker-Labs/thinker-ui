@@ -19,6 +19,7 @@ export default function PropPlayground() {
   const [blur, setBlur] = useState(14);
   const [tint, setTint] = useState<(typeof tints)[number]['id']>('clear');
   const [on, setOn] = useState(true);
+  const [plain, setPlain] = useState(false);
   const { light, setLight } = useThinkerTheme();
   const t = tints.find(x => x.id === tint)!;
   const style = {
@@ -32,7 +33,7 @@ export default function PropPlayground() {
     : `linear-gradient(${t.css}, ${t.css}), var(--tg-fill)`;
   const code = `.surface {
   border-radius: ${radius}px;
-  backdrop-filter: blur(${blur}px);
+  backdrop-filter: ${plain ? 'none' : `blur(${blur}px)`};
   background: ${fill};
   border: 1px solid var(--tg-edge);
 }`;
@@ -51,7 +52,7 @@ export default function PropPlayground() {
           <span className={s.blobA} aria-hidden="true" />
           <span className={s.blobB} aria-hidden="true" />
           <span className={s.gridLines} aria-hidden="true" />
-          <div className={s.surface} style={style}>
+          <div className={`${s.surface} ${plain ? s.plain : ''}`} style={style}>
             <div className={s.surfaceRow}>
               <MaterialSwitch checked={on} onChange={setOn} label="Surface on" />
               <span className={s.surfaceText}>
@@ -70,6 +71,16 @@ export default function PropPlayground() {
             onChange={v => setTint(v as typeof tint)}
             items={tints.map(x => ({ id: x.id, label: x.label, content: '' }))}
           />
+          <div className={s.switchRow}>
+            <div className={s.surfaceChoice} role="group" aria-label="Glass or plain">
+              <button type="button" aria-pressed={!plain} onClick={() => setPlain(false)}>Glass</button>
+              <button type="button" aria-pressed={plain} onClick={() => setPlain(true)}>Plain</button>
+            </div>
+            <span className={s.surfaceText}>
+              <strong>{plain ? 'Plain' : 'Glass'}</strong>
+              <small>{plain ? 'No frost, no rim' : 'Frost and a lit rim'}</small>
+            </span>
+          </div>
           <div className={s.switchRow}>
             <MaterialSwitch checked={light} onChange={setLight} label="Theme" />
             <span className={s.surfaceText}>

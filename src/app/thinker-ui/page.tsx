@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
 import Link from 'next/link';
 import { BrandMark } from './BrandMark';
 import { catalog } from './components/catalog';
@@ -9,6 +11,11 @@ import SourceBreadth from './SourceBreadth';
 import HeroProof from './HeroProof';
 import McpSection from './McpSection';
 import DotField from './DotField';
+import ComponentWall from './ComponentWall';
+import PreviewCode from './PreviewCode';
+import ProductScreen from './ProductScreen';
+import MotionReel from './MotionReel';
+import TrustStrip from './TrustStrip';
 import styles from './page.module.css';
 
 export const metadata: Metadata = {
@@ -18,7 +25,13 @@ export const metadata: Metadata = {
   openGraph: { title: 'Thinker UI', description: 'Interactive React components with real depth and motion, with copyable source.', url: 'https://www.thinkerlab.tech/thinker-ui' },
 };
 
-export default function ThinkerUIPage() {
+const sourceFiles = ['MaterialSwitch.tsx', 'switch.module.css', 'HoldToConfirm.tsx', 'hold-confirm.module.css', 'MaterialDock.tsx', 'dock.module.css'];
+
+export default async function ThinkerUIPage() {
+  const dir = path.join(process.cwd(), 'src/app/thinker-ui/components');
+  const sources = Object.fromEntries(
+    await Promise.all(sourceFiles.map(async file => [file, await readFile(path.join(dir, file), 'utf8')])),
+  );
   return (
     <main className={`${styles.page} thinker-ui-surface`}>
       <a className={styles.skip} href="#overview">Skip to content</a>
@@ -47,10 +60,16 @@ export default function ThinkerUIPage() {
         <HeroProof />
       </section>
 
+      <ComponentWall />
+      <PreviewCode sources={sources} />
+      <ProductScreen />
+      <MotionReel />
       <PropPlayground />
       <SourceBreadth />
       <McpSection />
       <LivingSections />
+
+      <TrustStrip />
 
       <footer className={styles.footer}>
         <Link className={styles.brand} href="https://www.thinkerlab.tech">
